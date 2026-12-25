@@ -37,12 +37,25 @@ h3{margin:18px 2px 8px;font-size:15px}
 .mu{color:var(--mu);text-align:center;padding:14px}
 #hb{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;background:var(--ac);color:#fff;border:0;box-shadow:0 8px 20px #0004}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* comic */
+:root{--bg:#fff4cf;--sf:#fff;--tx:#141414;--mu:#4a4a4a;--bd:#141414;--ac:#e4262f;--g:#0b63d6}
+.dark{--bg:#171233;--sf:#251d4d;--tx:#fff;--mu:#cfc8ff;--bd:#000;--g:#4ee0ff}
+body{background:radial-gradient(#e4262f30 2px,transparent 2.5px) 0 0/16px 16px,var(--bg)}
+h1{background:none;color:#ffd21f;-webkit-text-stroke:2px #141414;text-shadow:4px 4px 0 #e4262f;font-family:Impact,system-ui;transform:rotate(-2deg);font-size:38px}h1 b{color:#fff}
+.card,button,.btn,form,#cv,.grid img,video{border:3px solid #141414!important;box-shadow:4px 4px 0 #141414;border-radius:8px!important}
+form{background:var(--sf)!important}button,.btn{font-weight:800}
+.card{border-inline-start-width:10px!important}.card:nth-of-type(odd){transform:rotate(-.4deg)}
+.card h3{display:inline-block;background:#ffd21f;color:#141414;border:3px solid #141414;padding:0 12px;transform:rotate(-2deg);margin:0}
+.card a.t,.dark .card a.t{color:var(--g)}
+form>button[type=submit],#tabs .on,#hb{background:#e4262f!important;color:#fff}#tabs{background:transparent}
+#pow{position:fixed;top:40%;left:50%;translate:-50% -50%;z-index:50;font:900 34px Impact,system-ui;background:#ffd21f;color:#141414;border:4px solid #141414;padding:10px 26px;rotate:-6deg;box-shadow:6px 6px 0 #e4262f;pointer-events:none;white-space:nowrap}
+.stars button{padding:0 5px;box-shadow:none;border:0!important;background:none;font-size:20px;color:#f5a400}
 </style></head><body><main>
 <div id="top"><button id="bk" aria-label="رجوع">◀ رجوع</button><button id="hm" aria-label="الرئيسية">🏠</button><button id="sv" aria-label="المحفوظات">★</button><button id="pv" aria-label="تصفح خاص">🛡</button><button id="th" aria-label="الوضع الليلي">🌓</button><span class="sp"></span><button id="lucky">🎲 فاجئني</button></div>
 <button id="hb">🕘 السجل</button>
 <h1 id="logo"><b>&lt;</b>Knowledge Hub<b>/&gt;</b></h1>
-<div id="tag">// search the world of knowledge</div>
-<form id="f"><input id="q" placeholder="ابحث في أي شيء…" autocomplete="off" maxlength="100"><button type="button" id="mic" aria-label="بحث بالصوت">🎙</button><button type="button" id="cam" aria-label="بحث بالكاميرا">📷</button><input type="file" id="pic" accept="image/*" hidden><button type="submit">بحث</button><div id="ac" hidden></div></form>
+<div id="tag">// games · movies · series · books</div>
+<form id="f"><input id="q" placeholder="ابحث عن لعبة أو فيلم أو كتاب…" autocomplete="off" maxlength="100"><button type="button" id="mic" aria-label="بحث بالصوت">🎙</button><button type="button" id="cam" aria-label="بحث بالكاميرا">📷</button><input type="file" id="pic" accept="image/*" hidden><button type="submit">بحث</button><div id="ac" hidden></div></form>
 <div class="row" id="tabs" hidden></div><div id="out"></div>
 </main>
 <script>
@@ -50,7 +63,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const TABS={all:"الكل",img:"صور",vid:"مقاطع",net:"🕸 الشبكة",news:"أخبار تقنية",code:"</> كود",map:"خرائط",books:"كتب",tv:"مسلسلات"};
+const TABS={all:"الكل",games:"🎮 ألعاب",comics:"💥 كومكس",anime:"🍥 أنمي",heroes:"🦸 شخصيات",movies:"🎬 أفلام",tv:"📺 مسلسلات",books:"📚 كتب",img:"صور",vid:"مقاطع",net:"🕸 الشبكة"};
 let q="",tab="all",run=0,items=[];
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
 const lang=s=>/[\u0600-\u06FF]/.test(s)?"ar":"en";
@@ -77,15 +90,17 @@ const none='<div class="mu">ما فيش نتائج</div>';
 const view={
  async all(add){
   const t0=performance.now();
-  const [w,m,now]=await Promise.all([wiki(q).catch(()=>[]),media(q,"bitmap",4).catch(()=>[]),instant(q)]);
+  const [w,m,now]=await Promise.all([wiki(q).catch(()=>[]),media(q,"bitmap",4).catch(()=>[]),""]);
   const web=`<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">🌍 كل الويب في Google</a><a class="btn" target="_blank" rel="noopener" href="https://duckduckgo.com/?q=${encodeURIComponent(q)}">DuckDuckGo</a></div>`;
   if(!w.length)return add(now+none+web);
   const h=w[0];
   add(`<div class="mu">${w.length} نتائج أولى في ${((performance.now()-t0)/1000).toFixed(2)} ثانية</div>${now}<div class="card hero">${h.thumbnail?`<img src="${esc(h.thumbnail.source)}" alt="">`:""}<div><h2 dir="auto">${esc(h.title)}</h2><p dir="auto">${esc(h.extract)}</p><a class="btn" href="${esc(h.fullurl)}" target="_blank" rel="noopener">اقرأ المقال كامل</a></div></div>`
   +(m.length?`<h3>صور</h3>${images(m)}`:"")+web+`<h3>النتائج</h3>${w.map(p=>card(fromWiki(p))).join("")}<h3>عمليات بحث ذات صلة</h3><div class="row home">${w.slice(1,7).map(p=>`<button data-go="${esc(p.title)}">🔍 ${esc(p.title)}</button>`).join("")}</div><div class="mu"><button id="more" data-off="10">المزيد من النتائج</button></div>`)},
- async news(add){const d=await get("https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=20&query="+encodeURIComponent(await english(q)));add(d.hits.map(n=>card({title:n.title,url:n.url||"https://news.ycombinator.com/item?id="+n.objectID,text:`▲ ${n.points} · ${n.created_at.slice(0,10)}`})).join("")||none)},
- async code(add){const d=await get("https://api.github.com/search/repositories?per_page=15&q="+encodeURIComponent(await english(q)));add(d.items.map(g=>card({title:g.full_name,url:g.html_url,text:`${g.description||""} · ★ ${g.stargazers_count} · ${g.language||""}`,img:g.owner.avatar_url})).join("")||none)},
- async map(add){const p=(await get("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q)))[0];if(!p)return add(none);const[y1,y2,x1,x2]=p.boundingbox;add(`<div class="card"><p dir="auto">📍 ${esc(p.display_name)}</p><iframe title="خريطة" src="https://www.openstreetmap.org/export/embed.html?bbox=${x1},${y1},${x2},${y2}&marker=${p.lat},${p.lon}"></iframe><div class="mu">© OpenStreetMap</div></div>`)},
+ async comics(add){await topic(add," قصص مصورة"," comics")},
+ async anime(add){await topic(add," أنمي"," anime")},
+ async heroes(add){await topic(add," شخصية خيالية"," fictional character")},
+ async games(add){const w=await wiki(q+(lang(q)=="ar"?" لعبة فيديو":" video game"),15);add(w.map(p=>card(fromWiki(p))).join("")||none)},
+ async movies(add){const w=await wiki(q+(lang(q)=="ar"?" فيلم":" film"),15);add(w.map(p=>card(fromWiki(p))).join("")||none)},
  async img(add){const l=await media(q,"bitmap",30);add(l.length?images(l):none)},
  async vid(add){const l=await media(q,"video",10);add((videos(l)||none)+`<div class="mu"><a class="btn" target="_blank" rel="noopener" href="https://m.youtube.com/results?search_query=${encodeURIComponent(q)}">▶ ابحث في يوتيوب</a></div>`)},
  async books(add){const d=await get("https://openlibrary.org/search.json?limit=15&q="+encodeURIComponent(q));add(d.docs.map(b=>card({title:b.title,url:"https://openlibrary.org"+b.key,text:[b.author_name?.[0],b.first_publish_year].filter(Boolean).join(" · "),img:b.cover_i&&`https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg`})).join("")||none)},
@@ -136,7 +151,8 @@ function history_(){go({p:"hist"});run++;document.body.classList.add("has");$("#
 $("#hb").onclick=history_;
 function home(){go({p:"home"});run++;document.body.classList.remove("has");$("#q").value="";$("#tabs").hidden=true;items=[];
  const h=load("hist"),s=load("saved");
- $("#out").innerHTML=`<div class="apps">${[["🖼","صور","img","ليبيا"],["🎬","مقاطع","vid","الفضاء"],["🕸","الشبكة","net","الذكاء الاصطناعي"],["💻","كود","code","search engine"],["📰","أخبار","news","AI"],["🗺","خرائط","map","طرابلس"],["📚","كتب","books","الأدب"],["📺","مسلسلات","tv","Dark"]].map(a=>`<button data-app="${a[2]}" data-s="${a[3]}"><i>${a[0]}</i>${a[1]}</button>`).join("")}</div><div class="mu">جرّب: «طقس طرابلس» أو «25*4+10»</div><div class="row home">${["ليبيا","The Witcher","Red Dead Redemption","الفضاء","Batman"].map(x=>`<button data-go="${x}">${x}</button>`).join("")}</div>`
+ const PICKS=[["🎮 ألعاب","games",["The Witcher","Red Dead Redemption","Zelda","Elden Ring"]],["🎬 أفلام","movies",["Interstellar","Batman","The Matrix","Dune"]],["📺 مسلسلات","tv",["Dark","Breaking Bad","Arcane","Sherlock"]],["📚 كتب","books",["Harry Potter","1984","ألف ليلة وليلة","Dracula"]]];
+ $("#out").innerHTML=PICKS.map(([n,t,l])=>`<div class="card"><h3>${n}</h3><div class="row">${l.map(x=>`<button data-app="${t}" data-s="${x}">${x}</button>`).join("")}</div></div>`).join("")+`<div class="mu"><button id="play" style="background:linear-gradient(135deg,#7357ff,#ff4f9a);color:#fff;border:0;font-size:16px;padding:12px 24px">🎯 لعبة: رحلة الشبكة</button></div><div class="row home">${["ليبيا","The Witcher","Red Dead Redemption","الفضاء","Batman"].map(x=>`<button data-go="${x}">${x}</button>`).join("")}</div>`
  +(h.length?`<h3>السجل</h3><div class="row home">${h.map((x,i)=>`<span><button data-h="${i}">${esc(x)}</button><button data-del="${i}" aria-label="حذف">✕</button></span>`).join("")}<button data-clear>مسح الكل</button></div>`:"")
  +(s.length?`<h3>المحفوظات</h3>${s.map(card).join("")}`:"")}
 let timer,typed=0;
@@ -148,7 +164,7 @@ document.onclick=async e=>{
  const x=e.target.closest("[data-go],[data-tab],[data-save],[data-h],[data-del],[data-clear],[data-app],[data-share],#more");
  if(!e.target.closest("#f"))$("#ac").hidden=true;
  if(!x)return;const d=x.dataset;
- if(d.app){const v=$("#q").value.trim();search(v||d.s,d.app)}
+ if(d.app){search(d.s,d.app)}
  else if(d.share!=null){const r=items[d.share];try{navigator.share?await navigator.share({title:r.title,url:r.url}):(await navigator.clipboard.writeText(r.url),x.textContent="✓ انتسخ")}catch(e){}}
  else if(d.go!=null)search(d.go);
  else if(d.tab){tab=d.tab;show()}
@@ -178,5 +194,48 @@ const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const t=d
 $("#cam").onclick=()=>$("#pic").click();
 $("#pic").onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=++run;$("#out").innerHTML='<div class="mu">📷 نقرأ في النص من الصورة… أول مرة تاخذ وقت</div>';
  try{await lib();const r=await Tesseract.recognize(f,"ara+eng");if(id!=run)return;const t=r.data.text.replace(/\s+/g," ").trim().slice(0,80);if(t)search(t);else $("#out").innerHTML='<div class="mu">ما لقيتش نص واضح في الصورة</div>'}catch(x){if(id==run)$("#out").innerHTML='<div class="mu">ما قدرتش نقرا الصورة</div>'}e.target.value=""};
+// لعبة: من موضوع إلى موضوع عبر المواضيع المشابهة
+const near=async t=>(await wiki("morelike:"+t,6)).map(p=>p.title);
+async function game(){const id=++run;items=[];document.body.classList.add("has");$("#tabs").hidden=true;const out=$("#out");out.innerHTML='<div class="mu">🎲 نجهزو في الرحلة…</div>';
+ try{const seeds=["باتمان","هاري بوتر","سيد الخواتم","حرب النجوم","ماين كرافت","بوكيمون","الرجل العنكبوت","ون بيس"],start=seeds[Math.floor(Math.random()*seeds.length)];
+ const path=[start];let goal=start;for(let i=0;i<3;i++){const l=(await near(goal)).filter(t=>!path.includes(t));if(!l.length)break;goal=l[Math.floor(Math.random()*l.length)];path.push(goal)}
+ if(id!=run)return;if(goal==start)throw 0;
+ let now=start,moves=0;const trail=[start];
+ const draw=async()=>{const won=now==goal,l=won?[]:await near(now);if(id!=run)return;
+  out.innerHTML=`<div class="card" style="text-align:center">🎯 وصّل إلى <h2>${esc(goal)}</h2>الخطوات: ${moves}</div><div class="card" style="text-align:center">${won?`<h2>🎉 وصلت في ${moves} خطوات!</h2><button id="again">العب مرة ثانية</button>`:`أنت في <h2>${esc(now)}</h2><div class="row home">${l.map((t,i)=>`<button data-step="${i}">${esc(t)}</button>`).join("")}</div>${trail.length>1?'<button id="undo">↩ خطوة للخلف</button>':""}`}</div><div class="mu">${trail.map(esc).join(" ← ")}</div>`;
+  out.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{now=l[b.dataset.step];trail.push(now);moves++;out.innerHTML='<div class="mu">…</div>';draw().catch(fail)});
+  const u=$("#undo");if(u)u.onclick=()=>{trail.pop();now=trail.at(-1);moves++;draw().catch(fail)};
+  const a=$("#again");if(a)a.onclick=game};
+ await draw()}catch(e){if(id==run)fail()}
+ function fail(){out.innerHTML='<div class="mu">تعذر تجهيز اللعبة <button id="again">جرب مرة ثانية</button></div>';$("#again").onclick=game}}
+document.addEventListener("click",e=>{if(e.target.closest("#play"))game()});
+const topic=async(add,ar,en)=>{const w=await wiki(q+(lang(q)=="ar"?ar:en),15);add(w.map(p=>card(fromWiki(p))).join("")||none)};
+// الخبرة والمستويات
+const num=k=>+load(k)||0,RANKS=["مبتدئ","مستكشف","محارب","ساحر","بطل","أسطورة"];
+const pow=t=>{const d=document.createElement("div");d.id="pow";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)};
+function xp(n){const a=num("xp"),b=a+n;store("xp",b);if(Math.floor(a/100)<Math.floor(b/100))pow("💥 LEVEL UP!");bar()}
+function bar(){const x=num("xp"),l=Math.floor(x/100);$("#lv").textContent=`⚡ ${RANKS[Math.min(l,5)]} · مستوى ${l+1} · ${x} XP`}
+const get_=k=>{const v=load(k);return Array.isArray(v)?{}:v};
+const lv=document.createElement("button");lv.id="lv";$("#top").after(lv);
+const tools=document.createElement("div");tools.className="row home";lv.after(tools);
+tools.innerHTML='<button id="zoom">🔠 حجم الخط</button><button id="duel">⚔️ مبارزة</button><button id="exp">📤 شارك قائمتي</button>';
+lv.onclick=()=>pow(`${100-num("xp")%100} XP للمستوى التالي`);
+$("#zoom").onclick=()=>{const z=(num("zoom")+1)%3;store("zoom",z);document.body.style.zoom=[1,1.12,1.25][z]};
+$("#exp").onclick=async()=>{const t=load("saved").map(x=>x.title+" "+x.url).join("\n");if(!t)return pow("القائمة فاضية!");try{navigator.share?await navigator.share({text:t}):(await navigator.clipboard.writeText(t),pow("انتسخت!"))}catch(e){}};
+const HEROES=["باتمان","سوبرمان","الرجل العنكبوت","الرجل الحديدي","غوكو","ناروتو","لوفي","غيرالت","لينك","ماريو","غاندالف","دارث فيدر"];
+$("#duel").onclick=()=>{run++;document.body.classList.add("has");$("#tabs").hidden=true;const[a,b]=[...HEROES].sort(()=>Math.random()-.5),v=get_("votes");
+ $("#out").innerHTML=`<div class="card" style="text-align:center"><h3>⚔️ من الأقوى؟</h3><div class="row home">${[a,b].map(n=>`<button data-vote="${n}">${n} (${v[n]||0})</button>`).join("VS")}</div></div>`};
+// لكل بطاقة: تقييم واستماع وملاحظة
+new MutationObserver(()=>{document.querySelectorAll("#out .acts:not([data-x])").forEach(a=>{a.dataset.x=1;const t=a.parentNode.querySelector("a.t").textContent,r=get_("rate")[t]||0,n=get_("notes")[t];
+ a.insertAdjacentHTML("beforeend",`<button data-say>🔊</button><button data-note>${n?"📝✓":"📝"}</button>`);
+ a.insertAdjacentHTML("afterend",`<div class="stars" dir="ltr">${[1,2,3,4,5].map(i=>`<button data-star="${i}">${i<=r?"★":"☆"}</button>`).join("")}</div>`)})}).observe($("#out"),{childList:true,subtree:true});
+$("#out").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,c=b.closest(".card"),t=c?.querySelector("a.t")?.textContent;
+ if(d.star){const r=get_("rate");if(!r[t])xp(5);r[t]=+d.star;store("rate",r);c.querySelectorAll("[data-star]").forEach((x,i)=>x.textContent=i<d.star?"★":"☆")}
+ else if(d.say!=null){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t+". "+c.querySelector("p").textContent);u.lang=lang(t)=="ar"?"ar-SA":"en-US";speechSynthesis.speak(u)}
+ else if(d.note!=null){const n=get_("notes"),old=c.querySelector("textarea");if(old)return old.remove();const x=document.createElement("textarea");x.style.cssText="width:100%;font:inherit;margin-top:6px";x.placeholder="ملاحظتك…";x.value=n[t]||"";x.onchange=()=>{n[t]=x.value;store("notes",n);xp(3)};c.appendChild(x)}
+ else if(d.vote){const v=get_("votes");v[d.vote]=(v[d.vote]||0)+1;store("votes",v);xp(5);pow("POW! "+d.vote);$("#duel").click()}
+ else if(d.save!=null)xp(10)});
+$("#f").addEventListener("submit",()=>{if($("#q").value.trim())xp(2)});
+document.body.style.zoom=[1,1.12,1.25][num("zoom")];bar();
 home();
 </script></body></html>
