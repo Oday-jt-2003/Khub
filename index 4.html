@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Knowledge Hub">
+<title>Knowledge Hub</title>
+<style>
+:root{--ac:#6556e8;--g:#0b8a62;--tx:#1f2440;--mu:#6b7493;--bd:#e3e6f3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f5f6fc;color:var(--tx);font:15px/1.6 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 40px}
+main{max-width:680px;margin:auto;padding:14px}
+h1{margin:14vh 0 20px;text-align:center;direction:ltr;font:700 30px ui-monospace,Menlo,monospace;cursor:pointer}h1 b{color:var(--g)}
+.has h1{margin:4px 0 12px;font-size:20px}
+form{position:relative;display:flex;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:30px;padding:7px 8px 7px 16px;box-shadow:0 6px 24px #6556e81f}
+form:focus-within{border-color:var(--ac)}
+input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;color:inherit;padding-inline-start:10px}
+button,.btn{font:inherit;font-size:13px;border:1px solid var(--bd);background:#fff;color:inherit;border-radius:20px;padding:6px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+form>button{background:var(--ac);border:0;color:#fff;padding:8px 18px}
+#ac{position:absolute;top:110%;inset-inline:0;background:#fff;border-radius:18px;box-shadow:0 12px 32px #0002;overflow:hidden;z-index:5}
+#ac div{padding:10px 18px;border-bottom:1px solid var(--bd);cursor:pointer}
+.row{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}.row>*{flex:none}
+.home{flex-wrap:wrap;justify-content:center}
+#tabs .on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:14px 16px;margin-bottom:12px;overflow:hidden}
+.card a.t{color:#2457c5;font-size:18px;text-decoration:none;display:block}
+.card small{color:var(--g);display:block;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{margin:4px 0 8px;color:#4b5370}
+.th{float:left;width:86px;height:86px;object-fit:cover;border-radius:12px;margin-inline-start:12px}
+.hero img{width:100%;max-height:260px;object-fit:cover;border-radius:12px}.hero h2{margin:8px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid a img,video{width:100%;border-radius:14px;background:#dfe2f0;display:block}.grid a img{height:150px;object-fit:cover}
+h3{margin:18px 2px 8px;font-size:15px}
+#cv{width:100%;height:68vh;background:#fff radial-gradient(#e3e6f3 1px,transparent 1px) 0 0/22px 22px;border:1px solid var(--bd);border-radius:18px;touch-action:none;display:block}
+.mu{color:var(--mu);text-align:center;padding:14px}
+body{background:#f5f6fc radial-gradient(#d9ddf0 1px,transparent 1px) 0 0/20px 20px}
+#logo{background:linear-gradient(90deg,#6556e8,#d6337a,#ff9a4d);-webkit-background-clip:text;background-clip:text;color:transparent}
+#logo b{color:var(--g)}#logo::after{content:"_";color:var(--g);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+form{border-radius:14px;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#6556e8,#d6337a,#ff9a4d,#0b8a62) border-box}
+form:focus-within{border-color:transparent}
+form::before{content:">_";font:700 17px ui-monospace,monospace;color:var(--g);align-self:center;direction:ltr}
+button,.btn{font-family:ui-monospace,system-ui,monospace;border-radius:10px}button:active,.btn:active{transform:scale(.94)}
+.card{border-inline-start:4px solid var(--ac);animation:up .35s both}.card:nth-of-type(3n){border-inline-start-color:#d6337a}.card:nth-of-type(3n+1){border-inline-start-color:#0b8a62}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+#hb{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;background:var(--tx);color:#fff;padding:10px 16px;box-shadow:0 8px 20px #0003}
+body{padding-bottom:90px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<button id="hb">🕘 السجل</button>
+<h1 id="logo"><b>&lt;</b>Knowledge Hub<b>/&gt;</b></h1>
+<form id="f"><input id="q" placeholder="ابحث في أي شيء…" autocomplete="off" maxlength="100"><button>بحث</button><div id="ac" hidden></div></form>
+<div class="row" id="tabs" hidden></div><div id="out"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const TABS={all:"الكل",img:"صور",vid:"مقاطع",net:"🕸 الشبكة",books:"كتب",tv:"مسلسلات"};
+let q="",tab="all",run=0,items=[];
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+const lang=s=>/[\u0600-\u06FF]/.test(s)?"ar":"en";
+const api=(host,o)=>get(`https://${host}/w/api.php?`+new URLSearchParams({action:"query",format:"json",origin:"*",...o}));
+const pages=d=>Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index);
+const wiki=async(s,n=10,off=0)=>pages(await api(lang(s)+".wikipedia.org",{generator:"search",gsrsearch:s,gsrlimit:n,gsroffset:off,prop:"pageimages|extracts|info",exintro:1,explaintext:1,exsentences:3,exlimit:n,piprop:"thumbnail",pithumbsize:600,pilimit:n,inprop:"url"}));
+// الصور والمقاطع أغنى بالإنجليزي، فنترجم العنوان العربي
+async function english(s){if(lang(s)=="en")return s;try{const p=pages(await api("ar.wikipedia.org",{generator:"search",gsrsearch:s,gsrlimit:1,prop:"langlinks",lllang:"en"}))[0];return p.langlinks[0]["*"]}catch(e){return s}}
+const media=async(s,type,n)=>pages(await api("commons.wikimedia.org",{generator:"search",gsrnamespace:6,gsrlimit:n,gsrsearch:`${await english(s)} filetype:${type}`,prop:"videoinfo",viprop:"url|derivatives",viurlwidth:400})).filter(p=>p.videoinfo);
+
+const card=r=>`<div class="card">${r.img?`<img class="th" src="${esc(r.img)}" alt="" loading="lazy">`:""}<small>${esc(r.url)}</small><a class="t" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><p>${esc(r.text)}</p><button data-save="${items.push(r)-1}">${load("saved").some(x=>x.url==r.url)?"★ محفوظ":"☆ حفظ"}</button></div>`;
+const fromWiki=p=>({title:p.title,url:p.fullurl,text:p.extract,img:p.thumbnail?.source});
+const images=l=>`<div class="grid">${l.map(p=>`<a href="${esc(p.videoinfo[0].descriptionurl)}" target="_blank" rel="noopener"><img loading="lazy" alt="${esc(p.title)}" src="${esc(p.videoinfo[0].thumburl)}"></a>`).join("")}</div>`;
+const videos=l=>l.map(p=>{const v=p.videoinfo[0];return `<div class="card"><video controls playsinline preload="none" poster="${esc(v.thumburl)}">${(v.derivatives||[{src:v.url}]).map(d=>`<source src="${esc(d.src)}" type="${esc(d.type)}">`).join("")}</video><p dir="auto">${esc(p.title.replace(/^File:|\.\w+$/g,""))}</p></div>`}).join("");
+const none='<div class="mu">ما فيش نتائج</div>';
+
+const view={
+ async all(add){
+  const [w,m]=await Promise.all([wiki(q),media(q,"bitmap",4).catch(()=>[])]);
+  if(!w.length)return add(none);
+  const h=w[0];
+  add(`<div class="card hero">${h.thumbnail?`<img src="${esc(h.thumbnail.source)}" alt="">`:""}<h2>${esc(h.title)}</h2><p>${esc(h.extract)}</p><a class="btn" href="${esc(h.fullurl)}" target="_blank" rel="noopener">اقرأ المقال كامل</a></div>`
+  +(m.length?`<h3>صور</h3>${images(m)}`:"")+`<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">🌍 كل الويب في Google</a><a class="btn" target="_blank" rel="noopener" href="https://duckduckgo.com/?q=${encodeURIComponent(q)}">DuckDuckGo</a></div><h3>النتائج</h3>${w.map(p=>card(fromWiki(p))).join("")}<div class="mu"><button id="more" data-off="10">المزيد من النتائج</button></div>`)},
+ async img(add){const l=await media(q,"bitmap",30);add(l.length?images(l):none)},
+ async vid(add){const l=await media(q,"video",10);add((videos(l)||none)+`<div class="mu"><a class="btn" target="_blank" rel="noopener" href="https://m.youtube.com/results?search_query=${encodeURIComponent(q)}">▶ ابحث في يوتيوب</a></div>`)},
+ async books(add){const d=await get("https://openlibrary.org/search.json?limit=15&q="+encodeURIComponent(q));add(d.docs.map(b=>card({title:b.title,url:"https://openlibrary.org"+b.key,text:[b.author_name?.[0],b.first_publish_year].filter(Boolean).join(" · "),img:b.cover_i&&`https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg`})).join("")||none)},
+ async tv(add){const d=await get("https://api.tvmaze.com/search/shows?q="+encodeURIComponent(await english(q)));add(d.map(({show:s})=>card({title:s.name,url:s.url,text:String(s.summary||"").replace(/<[^>]*>/g,"").slice(0,200),img:s.image?.medium})).join("")||none)},
+ async net(add,id){
+  const first=(await wiki(q,9)).map(p=>p.title);if(id!=run)return;
+  if(!first.length)return add(none);
+  add(`<canvas id="cv"></canvas><div class="mu" id="hint">اسحب العقد وحركها · اضغط عقدة تتفرع · اضغطها مرة ثانية تبحث عليها</div>`);
+  const cv=$("#cv"),c=cv.getContext("2d"),W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;
+  cv.width=W*dpr;cv.height=H*dpr;c.scale(dpr,dpr);
+  const COL=["#5c8dff","#ff9a4d","#d6337a","#0b8a62","#8b5cf6","#0c9fc0"],nodes=[],edges=[];
+  const node=(t,from,col,r)=>{let n=nodes.find(n=>n.t==t);if(!n){if(nodes.length>=90)return;n={t,r,col,x:(from?from.x:W/2)+Math.random()*60-30,y:(from?from.y:H/2)+Math.random()*60-30,vx:0,vy:0};nodes.push(n)}
+   if(from&&n!=from&&!edges.some(([a,b])=>a==from&&b==n))edges.push([from,n]);return n};
+  const root=node(q,null,"#6556e8",18);root.open=true;
+  const hubs=first.map((t,i)=>node(t,root,COL[i%6],11)).filter(n=>n&&n!=root);
+  const grow=async n=>{n.open=true;const l=await wiki("morelike:"+n.t,6).catch(()=>[]);if(id==run)l.forEach(p=>node(p.title,n,n.col,6))};
+  hubs.slice(0,7).forEach(grow);
+  let drag=null,moved=0,start;
+  const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.onpointerdown=e=>{const[x,y]=at(e);let best=26;drag=null;start=[x,y];moved=0;for(const n of nodes){const d=Math.hypot(n.x-x,n.y-y);if(d<best){best=d;drag=n}}if(drag)cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag)return;const[x,y]=at(e);moved=Math.max(moved,Math.hypot(x-start[0],y-start[1]));drag.x=x;drag.y=y};
+  cv.onpointercancel=()=>drag=null;
+  cv.onpointerup=()=>{const n=drag;drag=null;if(!n||moved>8)return;if(n.open){if(n!=root)search(n.t,"net")}else{n.r=11;grow(n)}};
+  let time=0;
+  const tick=()=>{if(id!=run||!cv.isConnected)return;time+=.01;
+   for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],dx=a.x-b.x||1,dy=a.y-b.y||1,d2=Math.max(dx*dx+dy*dy,80),f=420/d2,d=Math.sqrt(d2);a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
+   for(const[a,b]of edges){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-(a==root?95:55))*.006;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
+   nodes.forEach((n,i)=>{n.vx+=(W/2-n.x)*.0012+Math.sin(time*3+i)*.03;n.vy+=(H/2-n.y)*.0008+Math.cos(time*2+i*2)*.03;n.vx*=.86;n.vy*=.86;
+    if(n!=drag){n.x=Math.max(n.r,Math.min(W-n.r,n.x+n.vx));n.y=Math.max(n.r,Math.min(H-n.r-14,n.y+n.vy))}});
+   c.clearRect(0,0,W,H);c.lineWidth=1.2;
+   for(const[a,b]of edges){c.strokeStyle=b.col+"55";c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+   c.textAlign="center";
+   for(const n of nodes){c.shadowColor=n.col;c.shadowBlur=12;c.fillStyle=n.col;c.beginPath();c.arc(n.x,n.y,n.r,0,7);c.fill();c.shadowBlur=0;
+    if(n.r>7){c.font=(n==root?"bold 14px":"11px")+" system-ui";c.lineWidth=3;c.strokeStyle="#fff";const t=n.t.length>20?n.t.slice(0,19)+"…":n.t;c.strokeText(t,n.x,n.y+n.r+13);c.fillStyle="#1f2440";c.fillText(t,n.x,n.y+n.r+13);c.lineWidth=1.2}}
+   requestAnimationFrame(tick)};
+  tick()}
+};
+
+async function show(){
+ const id=++run,out=$("#out");items=[];
+ $("#tabs").hidden=false;$("#tabs").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" class="${k==tab?"on":""}">${v}</button>`).join("");
+ out.innerHTML='<div class="mu">جاري البحث…</div>';
+ try{await view[tab](h=>{if(id==run)out.innerHTML=h},id)}catch(e){if(id==run)out.innerHTML='<div class="mu">تعذر الاتصال، جرب مرة ثانية</div>'}
+}
+function search(s,t="all"){s=s.trim();if(!s)return;q=s;tab=t;$("#q").value=s;$("#ac").hidden=true;$("#q").blur();clearTimeout(timer);typed++;document.body.className="has";store("hist",[s,...load("hist").filter(x=>x!=s)].slice(0,8));show();scrollTo(0,0)}
+function history_(){run++;document.body.className="has";$("#tabs").hidden=true;items=[];const h=load("hist");
+ $("#out").innerHTML=`<h3>// سجل البحث</h3>`+(h.length?h.map((x,i)=>`<div class="card"><button data-h="${i}">↻ ${esc(x)}</button> <button data-del="${i}" data-hp>✕ حذف</button></div>`).join("")+`<div class="mu"><button data-clear data-hp>🗑 مسح السجل كله</button></div>`:'<div class="mu">السجل فاضي</div>');scrollTo(0,0)}
+$("#hb").onclick=history_;
+function home(){run++;document.body.className="";$("#q").value="";$("#tabs").hidden=true;items=[];
+ const h=load("hist"),s=load("saved");
+ $("#out").innerHTML=`<div class="row home">${["ليبيا","The Witcher","Red Dead Redemption","الفضاء","Batman"].map(x=>`<button data-go="${x}">${x}</button>`).join("")}</div>`
+ +(h.length?`<h3>السجل</h3><div class="row home">${h.map((x,i)=>`<span><button data-h="${i}">${esc(x)}</button><button data-del="${i}" aria-label="حذف">✕</button></span>`).join("")}<button data-clear>مسح الكل</button></div>`:"")
+ +(s.length?`<h3>المحفوظات</h3>${s.map(card).join("")}`:"")}
+let timer,typed=0;
+$("#q").oninput=()=>{clearTimeout(timer);const v=$("#q").value.trim(),n=++typed;if(!v)return $("#ac").hidden=true;
+ timer=setTimeout(async()=>{try{const d=await get(`https://${lang(v)}.wikipedia.org/w/api.php?action=opensearch&origin=*&limit=6&search=${encodeURIComponent(v)}`);if(n!=typed)return;$("#ac").innerHTML=d[1].map(x=>`<div data-go="${esc(x)}">🔍 ${esc(x)}</div>`).join("");$("#ac").hidden=!d[1].length}catch(e){}},250)};
+$("#f").onsubmit=e=>{e.preventDefault();search($("#q").value)};
+$("#logo").onclick=home;
+document.onclick=async e=>{
+ const x=e.target.closest("[data-go],[data-tab],[data-save],[data-h],[data-del],[data-clear],#more");
+ if(!e.target.closest("#f"))$("#ac").hidden=true;
+ if(!x)return;const d=x.dataset;
+ if(d.go!=null)search(d.go);
+ else if(d.tab){tab=d.tab;show()}
+ else if(d.h!=null)search(load("hist")[d.h]);
+ else if(d.del!=null){const h=load("hist");h.splice(d.del,1);store("hist",h);d.hp!=null?history_():home()}
+ else if(d.clear!=null){store("hist",[]);d.hp!=null?history_():home()}
+ else if(d.save!=null){const r=items[d.save],s=load("saved"),has=s.some(y=>y.url==r.url);store("saved",has?s.filter(y=>y.url!=r.url):[r,...s]);x.textContent=has?"☆ حفظ":"★ محفوظ"}
+ else{const off=+d.off,id=run;x.textContent="…";try{const w=await wiki(q,10,off);if(id!=run)return;x.parentNode.insertAdjacentHTML("beforebegin",w.map(p=>card(fromWiki(p))).join(""));d.off=off+10;x.textContent=w.length?"المزيد من النتائج":"انتهت النتائج"}catch(e){x.textContent="حاول مرة ثانية"}}
+};
+home();
+</script></body></html>
