@@ -50,17 +50,19 @@ const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){retur
 const store=(k,v)=>{const before=load(k);try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(Array.isArray(v))sync(k,before,v)};
 const TABS={all:"الكل",img:"صور",vid:"مقاطع",net:"🕸 الشبكة",news:"أخبار تقنية",code:"</> كود",map:"خرائط",books:"كتب",tv:"مسلسلات"};
 let q="",tab="all",run=0,items=[];
+const BAD=new Set("porn porno pornhub xvideos xnxx xhamster xxx sex sexy nude nudes naked hentai onlyfans erotic erotica nsfw boobs blowjob pussy سكس اباحي اباحيه اباحيات بورن عاريه عاريات نيك".split(" "));
+const blocked=t=>String(t||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").split(/[^a-z\u0621-\u064A]+/).some(w=>BAD.has(w)||BAD.has(w.replace(/^ال/,"")));
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
 const lang=s=>/[\u0600-\u06FF]/.test(s)?"ar":"en";
 const api=(host,o)=>get(`https://${host}/w/api.php?`+new URLSearchParams({action:"query",format:"json",origin:"*",...o}));
-const pages=d=>Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index);
+const pages=d=>Object.values(d.query?.pages||{}).filter(p=>!blocked(p.title+" "+(p.extract||""))).sort((a,b)=>a.index-b.index);
 const wiki=async(s,n=10,off=0)=>pages(await api(lang(s)+".wikipedia.org",{generator:"search",gsrsearch:s,gsrlimit:n,gsroffset:off,prop:"pageimages|extracts|info",exintro:1,explaintext:1,exsentences:3,exlimit:n,piprop:"thumbnail",pithumbsize:600,pilimit:n,inprop:"url"}));
 // الصور والمقاطع أغنى بالإنجليزي، فنترجم العنوان العربي
 async function english(s){if(lang(s)=="en")return s;try{const p=pages(await api("ar.wikipedia.org",{generator:"search",gsrsearch:s,gsrlimit:1,prop:"langlinks",lllang:"en"}))[0];return p.langlinks[0]["*"]}catch(e){return s}}
 const media=async(s,type,n)=>pages(await api("commons.wikimedia.org",{generator:"search",gsrnamespace:6,gsrlimit:n,gsrsearch:`${await english(s)} filetype:${type}`,prop:"videoinfo",viprop:"url|derivatives",viurlwidth:400})).filter(p=>p.videoinfo);
 
 const host=u=>{try{return new URL(u).hostname.replace("www.","")}catch(e){return ""}};
-const card=r=>{const i=items.push(r)-1,h=host(r.url);return `<div class="card"><div class="site"><span>${esc(h)}</span><i>${esc(h[0]?.toUpperCase())}</i></div>${r.img?`<img class="th" src="${esc(r.img)}" alt="" loading="lazy">`:""}<a class="t" dir="auto" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><p dir="auto">${esc(r.text)}</p><div class="acts"><button data-save="${i}">${load("saved").some(x=>x.url==r.url)?"★ محفوظ":"☆ حفظ"}</button><button data-share="${i}">↗ مشاركة</button></div></div>`};
+const card=r=>{if(blocked(r.title+" "+r.text+" "+r.url))return "";const i=items.push(r)-1,h=host(r.url);return `<div class="card"><div class="site"><span>${esc(h)}</span><i>${esc(h[0]?.toUpperCase())}</i></div>${r.img?`<img class="th" src="${esc(r.img)}" alt="" loading="lazy">`:""}<a class="t" dir="auto" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><p dir="auto">${esc(r.text)}</p><div class="acts"><button data-save="${i}">${load("saved").some(x=>x.url==r.url)?"★ محفوظ":"☆ حفظ"}</button><button data-share="${i}">↗ مشاركة</button></div></div>`};
 // إجابات فورية: حاسبة وطقس
 async function instant(s){
  if(/^[\d\s+\-*/().%]+$/.test(s)&&/\d\s*[+\-*/%]/.test(s)){try{return `<div class="card big" dir="ltr">${esc(s)} = ${esc(Function("return("+s+")")())}</div>`}catch(e){return ""}}
@@ -75,11 +77,12 @@ const none='<div class="mu">ما فيش نتائج</div>';
 const view={
  async all(add){
   const t0=performance.now();
-  const [w,m,now]=await Promise.all([wiki(q).catch(()=>[]),media(q,"bitmap",4).catch(()=>[]),instant(q)]);
-  const web=`<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">🌍 كل الويب في Google</a><a class="btn" target="_blank" rel="noopener" href="https://duckduckgo.com/?q=${encodeURIComponent(q)}">DuckDuckGo</a></div>`;
-  if(!w.length)return add(now+none+web);
+  const [found,w,m,now]=await Promise.all([webResults(q),wiki(q).catch(()=>[]),media(q,"bitmap",4).catch(()=>[]),instant(q)]);
+  const web=`<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?safe=active&q=${encodeURIComponent(q)}">🌍 كل الويب في Google</a><a class="btn" target="_blank" rel="noopener" href="https://duckduckgo.com/?kp=1&q=${encodeURIComponent(q)}">DuckDuckGo</a></div>`;
+  const webHtml=found===null?'<div class="mu">نتائج الويب مش متاحة توّا</div>':found?"<h3>🌍 من الويب</h3>"+found:"";
+  if(!w.length)return add(now+(webHtml||none)+web);
   const h=w[0];
-  add(`<div class="mu">${w.length} نتائج أولى في ${((performance.now()-t0)/1000).toFixed(2)} ثانية</div>${now}<div class="card hero">${h.thumbnail?`<img src="${esc(h.thumbnail.source)}" alt="">`:""}<div><h2 dir="auto">${esc(h.title)}</h2><p dir="auto">${esc(h.extract)}</p><a class="btn" href="${esc(h.fullurl)}" target="_blank" rel="noopener">اقرأ المقال كامل</a></div></div>`
+  add(`<div class="mu">${w.length} نتائج أولى في ${((performance.now()-t0)/1000).toFixed(2)} ثانية</div>${now}${webHtml}<div class="card hero">${h.thumbnail?`<img src="${esc(h.thumbnail.source)}" alt="">`:""}<div><h2 dir="auto">${esc(h.title)}</h2><p dir="auto">${esc(h.extract)}</p><a class="btn" href="${esc(h.fullurl)}" target="_blank" rel="noopener">اقرأ المقال كامل</a></div></div>`
   +(m.length?`<h3>صور</h3>${images(m)}`:"")+web+`<h3>النتائج</h3>${w.map(p=>card(fromWiki(p))).join("")}<h3>عمليات بحث ذات صلة</h3><div class="row home">${w.slice(1,7).map(p=>`<button data-go="${esc(p.title)}">🔍 ${esc(p.title)}</button>`).join("")}</div><div class="mu"><button id="more" data-off="10">المزيد من النتائج</button></div>`)},
  async news(add){const d=await get("https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=20&query="+encodeURIComponent(await english(q)));add(d.hits.map(n=>card({title:n.title,url:n.url||"https://news.ycombinator.com/item?id="+n.objectID,text:`▲ ${n.points} · ${n.created_at.slice(0,10)}`})).join("")||none)},
  async code(add){const d=await get("https://api.github.com/search/repositories?per_page=15&q="+encodeURIComponent(await english(q)));add(d.items.map(g=>card({title:g.full_name,url:g.html_url,text:`${g.description||""} · ★ ${g.stargazers_count} · ${g.language||""}`,img:g.owner.avatar_url})).join("")||none)},
@@ -133,14 +136,14 @@ async function show(){
  out.innerHTML='<div class="mu">جاري البحث…</div>';
  try{await view[tab](h=>{if(id==run)out.innerHTML=h},id)}catch(e){if(id==run)out.innerHTML='<div class="mu">تعذر الاتصال، جرب مرة ثانية</div>'}
 }
-function search(s,t="all"){s=s.trim();if(!s)return;q=s;tab=t;$("#q").value=s;$("#ac").hidden=true;$("#q").blur();clearTimeout(timer);typed++;document.body.classList.add("has");if(load("private")!==1)store("hist",[s,...load("hist").filter(x=>x!=s)].slice(0,30));go({s,t});show();scrollTo(0,0)}
+function search(s,t="all"){s=s.trim();if(!s)return;if(blocked(s)){run++;document.body.classList.add("has");$("#tabs").hidden=true;$("#ac").hidden=true;$("#out").innerHTML='<div class="card">🚫 هذا البحث محجوب</div>';return}q=s;tab=t;$("#q").value=s;$("#ac").hidden=true;$("#q").blur();clearTimeout(timer);typed++;document.body.classList.add("has");if(load("private")!==1)store("hist",[s,...load("hist").filter(x=>x!=s)].slice(0,30));go({s,t});show();scrollTo(0,0)}
 function history_(){go({p:"hist"});run++;document.body.classList.add("has");$("#tabs").hidden=true;items=[];const h=load("hist");
  $("#out").innerHTML=`<h3>// سجل البحث</h3>`+(h.length?h.map((x,i)=>`<div class="card"><button data-h="${i}">↻ ${esc(x)}</button> <button data-del="${i}" data-hp>✕ حذف</button></div>`).join("")+`<div class="mu"><button data-clear data-hp>🗑 مسح السجل كله</button></div>`:'<div class="mu">السجل فاضي</div>');scrollTo(0,0)}
 $("#hb").onclick=history_;
 function home(){go({p:"home"});run++;document.body.classList.remove("has");$("#q").value="";$("#tabs").hidden=true;items=[];$("#out").innerHTML=""}
 let timer,typed=0;
 $("#q").oninput=()=>{clearTimeout(timer);const v=$("#q").value.trim(),n=++typed;if(!v)return $("#ac").hidden=true;
- timer=setTimeout(async()=>{try{const d=await get(`https://${lang(v)}.wikipedia.org/w/api.php?action=opensearch&origin=*&limit=6&search=${encodeURIComponent(v)}`);if(n!=typed)return;$("#ac").innerHTML=d[1].map(x=>`<div data-go="${esc(x)}">🔍 ${esc(x)}</div>`).join("");$("#ac").hidden=!d[1].length}catch(e){}},250)};
+ timer=setTimeout(async()=>{try{const d=await get(`https://${lang(v)}.wikipedia.org/w/api.php?action=opensearch&origin=*&limit=6&search=${encodeURIComponent(v)}`);if(n!=typed)return;$("#ac").innerHTML=d[1].filter(x=>!blocked(x)).map(x=>`<div data-go="${esc(x)}">🔍 ${esc(x)}</div>`).join("");$("#ac").hidden=!d[1].length}catch(e){}},250)};
 $("#f").onsubmit=e=>{e.preventDefault();search($("#q").value)};
 $("#logo").onclick=home;
 document.onclick=async e=>{
@@ -192,6 +195,8 @@ async function game(){const id=++run;items=[];document.body.classList.add("has")
  await draw()}catch(e){if(id==run)fail()}
  function fail(){out.innerHTML='<div class="mu">تعذر تجهيز اللعبة <button id="again">جرب مرة ثانية</button></div>';$("#again").onclick=game}}
 document.addEventListener("click",e=>{if(e.target.closest("#play"))game()});
+async function webResults(s){try{const r=await fetch(SB+"/functions/v1/search",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({q:s})});if(!r.ok)throw 0;
+ return (await r.json()).results.map(x=>card({title:x.title,url:x.url,text:String(x.content||"").slice(0,220)})).join("")}catch(e){return null}}
 // قاعدة البيانات (Supabase): حساب + مزامنة المحفوظات والسجل
 const SB="https://bcwkgamkmfengdfeeops.supabase.co",KEY="sb_publishable_QlCe8BuR92Wqp9l5qZGSzg_ojzel3L2";
 let queue=Promise.resolve(),syncError="";
