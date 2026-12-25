@@ -46,6 +46,14 @@ h1::before{content:"> ";color:#06a77d}h1::after{content:"_";color:#06a77d}h3::be
 #tabs button{display:flex;flex-direction:column;align-items:center;border:0;border-radius:7px;padding:6px 0;font-size:10px}#tabs i{font:700 17px ui-monospace,monospace;font-style:normal}#tabs .on{background:var(--ac);color:#fff}
 .has main{padding-right:66px}
 body:not(.has) #top{position:static;justify-content:flex-start;gap:6px}
+/* browser shell */
+main{padding-top:6px}#nav{display:flex;align-items:center;gap:2px;position:sticky;top:env(safe-area-inset-top);z-index:25;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--bd);margin-bottom:10px}
+#nav>button{border:0;background:none;font-size:20px;padding:4px 7px}#nav form{flex:1;min-width:0;border-radius:22px;padding:2px 4px;box-shadow:none}#nav form>button{padding:5px}#nav form>button[type=submit]{display:none}#nav input{font-size:16px;padding:6px}
+#menu{position:fixed;top:calc(env(safe-area-inset-top) + 96px);left:8px;width:220px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 16px 40px #0003;padding:6px;z-index:40;display:flex;flex-direction:column}
+#menu button,body:not(.has) #menu #hm,body:not(.has) #menu #lucky{display:block;border:0;background:none;text-align:start;font-size:15px;padding:11px}#menu button[aria-label]::after{content:"  " attr(aria-label)}
+body:not(.has) #nav #bk{display:inline-block}
+h1,body:not(.has) h1{margin:6px 0;font-size:18px;text-align:start}body:not(.has) h1{margin:8vh 0 4px;font-size:30px;text-align:center}.has h1,.has #tag{display:none}
+#wins{margin:0}.apps button{font-size:11px}
 </style></head><body><main>
 <div id="top"><button id="bk" aria-label="رجوع">› رجوع</button><button id="hm" aria-label="الرئيسية">🏠</button><button id="sv" aria-label="المحفوظات">★</button><button id="pv" aria-label="تصفح خاص">🛡</button><button id="th" aria-label="الوضع الليلي">🌓</button><button id="hb" aria-label="السجل">🕘</button><button id="me" aria-label="حسابي">👤</button><span class="sp"></span><button id="lucky">🎲 فاجئني</button></div>
 
@@ -158,7 +166,7 @@ function search(s,t="all"){s=s.trim();if(!s)return;if(blocked(s)){run++;document
 function history_(){go({p:"hist"});run++;document.body.classList.add("has");$("#tabs").hidden=true;items=[];const h=load("hist");
  $("#out").innerHTML=`<h3>// سجل البحث</h3>`+(h.length?h.map((x,i)=>`<div class="card"><button data-h="${i}">↻ ${esc(x)}</button> <button data-del="${i}" data-hp>✕ حذف</button></div>`).join("")+`<div class="mu"><button data-clear data-hp>🗑 مسح السجل كله</button></div>`:'<div class="mu">السجل فاضي</div>');scrollTo(0,0)}
 $("#hb").onclick=history_;
-function home(){go({p:"home"});run++;document.body.classList.remove("has");$("#q").value="";$("#tabs").hidden=true;items=[];$("#out").innerHTML=""}
+function home(){go({p:"home"});run++;document.body.classList.remove("has");$("#q").value="";$("#tabs").hidden=true;items=[];$("#out").innerHTML=`<div class="apps">${[["🌍","أخبار ليبيا"],["🤖","الذكاء الاصطناعي"],["💻","البرمجة"],["⚽","كرة القدم"],["🎮","ألعاب"],["🎬","أفلام"],["📚","كتب"],["🚀","الفضاء"]].map(a=>`<button data-go="${a[1]}"><i>${a[0]}</i>${a[1]}</button>`).join("")}</div>`}
 let timer,typed=0;
 $("#q").oninput=()=>{clearTimeout(timer);const v=$("#q").value.trim(),n=++typed;if(!v)return $("#ac").hidden=true;
  timer=setTimeout(async()=>{try{const d=await get(`https://${lang(v)}.wikipedia.org/w/api.php?action=opensearch&origin=*&limit=6&search=${encodeURIComponent(v)}`);if(n!=typed)return;$("#ac").innerHTML=d[1].filter(x=>!blocked(x)).map(x=>`<div data-go="${esc(x)}">🔍 ${esc(x)}</div>`).join("");$("#ac").hidden=!d[1].length}catch(e){}},250)};
@@ -249,6 +257,14 @@ function account(msg=""){go({p:"acct"});run++;items=[];document.body.classList.a
   try{const d=await call(path,"POST",{email,password});if(!d.access_token)return account("الحساب يحتاج تأكيد الإيميل");raw("session",d);await pull();account("أهلاً بيك ✓")}catch(e){account("خطأ: "+e.message)}};
  $("#in").onclick=()=>auth("/auth/v1/token?grant_type=password");$("#up").onclick=()=>auth("/auth/v1/signup")}
 $("#me").onclick=()=>account();
+// هيكل المتصفح: تبويبات، ثم شريط أدوات، والقائمة على جنب
+const mkb=(id,t,label,fn)=>{const b=document.createElement("button");b.id=id;b.type="button";b.textContent=t;b.title=label;b.onclick=fn;return b};
+const nav=document.createElement("div");nav.id="nav";const menu=document.createElement("aside");menu.id="menu";menu.hidden=true;
+document.body.appendChild(menu);
+$("#wins").after(nav);
+nav.append($("#bk"),mkb("fw","‹","تقدم",()=>history.forward()),mkb("rl","⟳","تحديث",()=>q&&document.body.classList.contains("has")?show():home()),$("#f"),mkb("mb","☰","القائمة",()=>menu.hidden=!menu.hidden));
+$("#bk").textContent="›";menu.append($("#hm"),$("#sv"),$("#hb"),$("#me"),$("#pv"),$("#th"),$("#lucky"));$("#top").remove();
+document.addEventListener("click",e=>{if(!e.target.closest("#mb"))menu.hidden=true},true);
 home();bar_();
 if(session())pull().catch(e=>{syncError=e.message});
 </script></body></html>
