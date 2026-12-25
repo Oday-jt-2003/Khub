@@ -1,342 +1,120 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#f1f3fb">
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Knowledge Hub">
 <title>Knowledge Hub</title>
 <style>
-:root{--bg:#f1f3fb;--sf:#fff;--tx:#1f2440;--mu:#66708f;--bd:#dde1f0;--ac:#6556e8;--at:#ecebff;--mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding-top:env(safe-area-inset-top,0)}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-#hd{display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:62px}
-.brand{font-weight:700;font-size:17px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px;direction:ltr}
-.brand i{width:24px;height:24px;border-radius:8px;background:var(--ac);position:relative}.brand i:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
-.ib{width:42px;height:42px;border-radius:13px;background:var(--sf);border:1px solid var(--bd);font-size:18px;flex:none}
-.sw{position:relative;flex:1}
-.fld{display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:0 12px;height:44px;transition:.15s}
-.fld:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px #3b5bdb1a}
-.fld input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--tx);unicode-bidi:plaintext}
-.fld svg{width:18px;height:18px;stroke:var(--mu);fill:none;stroke-width:2;flex:none}.cx{color:var(--mu);padding:4px 6px}
-.go{background:var(--ac);color:#fff;border-radius:11px;padding:8px 16px;font-weight:600;font-size:14px}
-.ac{position:absolute;inset-inline:0;top:100%;margin-top:6px;background:var(--sf);border:1px solid var(--bd);border-radius:16px;display:none;overflow:hidden;z-index:20;box-shadow:0 12px 32px #1c1c1e1f}
-.ac div{display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--bd);cursor:pointer;unicode-bidi:plaintext}.ac small{color:var(--mu);margin-inline-start:auto}
-#seg{display:flex;margin:0 16px 8px;background:#ebebe6;border-radius:12px;padding:3px;max-width:420px}
-#seg button{flex:1;padding:7px;border-radius:9px;font-size:14px;color:var(--mu)}
-#seg button.on{background:var(--sf);color:var(--tx);font-weight:600;box-shadow:0 1px 3px #0001}
-main{flex:1;min-height:0;position:relative;overflow:auto}
-.v{display:none;padding:2px 16px 28px;max-width:680px;margin:auto}.v.on{display:block}
-#net.on{position:absolute;inset:0;max-width:none;margin:0;padding:0;background:radial-gradient(#dcdcd5 1px,transparent 1px) 0 0/22px 22px}
-canvas{width:100%;height:100%;display:block;touch-action:none}
-.hud{position:absolute;top:8px;inset-inline-start:16px;background:#ffffffd9;border:1px solid var(--bd);border-radius:99px;padding:3px 12px;font-size:12px;color:var(--mu)}
-#sheet{position:absolute;inset-inline:12px;bottom:12px;max-width:520px;margin:auto;background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:16px;box-shadow:0 10px 40px #1c1c1e26;transform:translateY(150%);transition:transform .28s;z-index:6}
-#sheet.on{transform:none}#sheet h3{margin:0 0 4px;font-size:17px;unicode-bidi:plaintext}#sheet p{margin:0 0 12px;color:#4b5563;font-size:14px;unicode-bidi:plaintext}.xx{float:inline-end;color:var(--mu);padding:2px 6px}
-#tb{display:flex;background:var(--sf);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
-#tb button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mu);padding:4px}
-#tb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#tb button.on{color:var(--ac);font-weight:600}
-.hero{padding:22px 0 8px}.hero small{color:var(--ac);font-weight:700;font-size:13px}
-.hero h1{margin:4px 0 6px;font-size:30px;line-height:1.3;letter-spacing:-.5px}.hero p{margin:0 0 18px;color:var(--mu)}
-.big .fld{height:56px;border-radius:18px;box-shadow:0 6px 24px #1c1c1e0f;padding:0 8px 0 14px}
-.pills{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:0 16px 4px;scrollbar-width:none}
-.pl{flex:none;display:flex;gap:6px;align-items:center;padding:8px 14px;border-radius:99px;background:var(--sf);border:1px solid var(--bd);font-size:14px;white-space:nowrap}
-.pl.on{background:var(--tx);color:#fff;border-color:var(--tx)}
-.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 10px}.sec h2{margin:0;font-size:17px}.sec span{color:var(--mu);font-size:13px}
-.feat{display:flex;gap:14px;align-items:center;width:100%;text-align:start;background:var(--tint);border-radius:22px;padding:18px}
-.feat .ico{font-size:42px}.feat b{font-size:18px;display:block;unicode-bidi:plaintext}.feat em{font-style:normal;color:#4b5563;font-size:14px}.feat small{font-weight:700;color:var(--cc);font-size:12px}
-.row{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:11px 2px;border-bottom:1px solid var(--bd)}
-.row .n{width:20px;color:var(--mu);font-weight:600;text-align:center;font-size:14px}
-.tile{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:var(--tint,var(--at));flex:none}
-.row b{display:block;font-size:15px;unicode-bidi:plaintext}.row small{color:var(--mu)}
-.hs{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
-.card{flex:none;width:156px;text-align:start;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px}
-.card .tile{margin-bottom:10px}.card b{display:block;font-size:15px;unicode-bidi:plaintext}.card small{color:var(--mu);font-size:12px;display:block;margin-top:2px;line-height:1.5}
-.rh{margin:4px 2px 10px;color:var(--mu);font-size:13px}.rh b{color:var(--tx);font-weight:600}
-.ins{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:16px;margin:12px 0}
-.ins .hd{font-size:12px;font-weight:700;color:var(--ac);letter-spacing:.3px;margin-bottom:6px}.ins p{margin:0 0 12px;line-height:1.9;unicode-bidi:plaintext}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13px;border-top:1px solid var(--bd);padding-top:12px;margin-bottom:14px}.kv span{color:var(--mu)}.kv b{font-weight:500;unicode-bidi:plaintext}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.btn{padding:9px 16px;border-radius:12px;border:1px solid var(--bd);background:var(--sf);font-size:14px;font-weight:500}.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}
-.res{display:flex;gap:12px;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer}
-.res .tg{font-size:11px;font-weight:700;color:var(--cc)}.res h3{margin:0;font-size:16px;unicode-bidi:plaintext}
-.res p{margin:4px 0 0;color:#4b5563;font-size:14px;line-height:1.7;unicode-bidi:plaintext}.res .br{color:var(--mu);font-size:12px;margin-top:6px;unicode-bidi:plaintext}
-.sm{color:var(--tx);font-weight:700}
-.ch{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--sf);border:1px solid var(--bd);border-radius:99px;padding:6px 13px;font-size:13px;unicode-bidi:plaintext}
-.dym{margin:2px 2px 10px}.dym b{color:var(--ac)}.dym span{color:var(--mu);font-size:13px}
-.art h1{font-size:26px;margin:12px 0 2px;unicode-bidi:plaintext}.art .meta{color:var(--mu);font-size:13px}.art h2{font-size:16px;margin:24px 0 2px;unicode-bidi:plaintext}.art h2 small{color:var(--mu);font-weight:400}
-.art p{line-height:1.9;margin:6px 0;unicode-bidi:plaintext}.lf{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px}.lf b{min-width:108px;flex:none;font-weight:600;unicode-bidi:plaintext}.lf span{color:#4b5563;unicode-bidi:plaintext}
-.mut{color:var(--mu);text-align:center;padding:28px 8px}
-#nw{position:relative;width:100%;height:100%}
-.nc{background:var(--sf);border:1px solid var(--bd);border-radius:22px;margin:18px 0;overflow:hidden}
-.nh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--bd)}.nh b{font-size:15px;white-space:nowrap}
-.nh span{color:var(--mu);font-size:13px;flex:1;unicode-bidi:plaintext;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nh button{width:34px;height:34px;border-radius:10px;background:var(--bg);font-size:16px}
-.nb{position:relative;height:440px;background:radial-gradient(#dcdcd5 1px,transparent 1px) 0 0/22px 22px}.nb canvas{touch-action:pan-y}.nb .hud{display:none}
-.nb #sheet{inset-inline:8px;bottom:8px;padding:12px;border-radius:16px}.nf{padding:9px 14px;color:var(--mu);font-size:12px;border-top:1px solid var(--bd)}
-.gr{padding:14px 2px;border-bottom:1px solid var(--bd)}
-.gu{display:flex;gap:10px;align-items:center;margin-bottom:6px;font-size:13px}.gu i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:16px;flex:none}
-.gu div{line-height:1.3}.gu span{display:block;color:var(--mu);font-size:12px;unicode-bidi:plaintext;direction:ltr;text-align:start}
-.gt{margin:0;font-size:19px;font-weight:500;color:#1a0dab;line-height:1.45;unicode-bidi:plaintext}.gr:active .gt{text-decoration:underline}
-.gs{margin:4px 0 10px;color:#4b5563;font-size:14px;line-height:1.75;unicode-bidi:plaintext}
-.gl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gl button{text-align:start;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:8px 11px}
-.gl b{display:block;font-size:14px;color:#1a0dab;font-weight:500;unicode-bidi:plaintext}.gl small{color:var(--mu);font-size:12px;unicode-bidi:plaintext}.gl button:active{border-color:var(--ac)}
-.ctr{min-height:calc(100dvh - 190px);display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center}
-.logo{margin:0;font-size:38px;letter-spacing:-1px}.ctr .sw{flex:none;text-align:start}
-.hl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.hc{display:inline-flex;background:var(--sf);border:1px solid var(--bd);border-radius:99px;font-size:13px}.hc button{padding:6px 12px}.hc .del{color:var(--mu);padding-inline-start:0}.hc.sv{background:#fff6d6;border-color:#f3df96}
-.clr{color:var(--mu);font-size:13px;text-decoration:underline;align-self:center}
-#dr{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));right:12px;width:min(320px,calc(100% - 24px));max-height:65dvh;overflow:auto;background:var(--sf);border:1px solid var(--bd);border-radius:20px;box-shadow:0 16px 40px #0002;padding:14px;z-index:40}
-#dr p{margin:0 0 8px;color:var(--mu);font-size:13px}.dh{font-weight:700;color:var(--cc);margin:10px 0 6px;display:block}.dl{background:var(--tint);border-radius:99px;padding:5px 11px;font-size:13px}
-a.gt{display:block;text-decoration:none}a.gt:hover,a.gt:active{text-decoration:underline}
-html{color-scheme:light}
-body{background:var(--bg)}
-.logo{font:700 30px var(--mono)}.logo b{color:#0b8a62}.logo i{font-style:normal;color:#d6337a;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.logo i{animation:none}}
-.tag{margin:-10px 0 0;font:13px var(--mono);color:var(--mu);direction:ltr}
-.big .fld{border-radius:10px;border:1px solid var(--ac);box-shadow:0 4px 16px #0000002e}
-.pr{font:700 18px var(--mono);color:#0b8a62}
-.go{font-family:var(--mono);border-radius:7px;background:#0b8a62;color:#fff}
-.ib,.btn,.hc,.chip,.dl,#dr,.fld{border-radius:8px}
-.btn.p{color:#fff}
-.gr{background:var(--sf);border:1px solid var(--bd);border-inline-start:4px solid var(--cc);border-radius:10px;padding:12px 14px;margin-bottom:10px}
-.gu span{font-family:var(--mono);color:#0b8a62}.gu b{display:none}.gu i{border-radius:8px;background:var(--bg)}
-.gt,.gl b{color:#2457c5}.gs{color:#4b5370}
-.gl button{background:var(--bg)}
-.art p,.lf span,#sheet p,.res p,.feat em{color:#3f4763}
-#seg{background:var(--sf)}#seg button.on{background:var(--at)}
-.pl.on{background:var(--ac)}
-.hc.sv{background:#fff6d6;border-color:#f0d98a;color:#7a5b00}
-.tile,.dl{background:color-mix(in srgb,var(--cc,#7c6cff) 22%,transparent)}
-.hud{background:#fffd9}
-#net.on,.nb{background:radial-gradient(#d5d9ea 1px,transparent 1px) 0 0/22px 22px}
-</style>
-</head>
-<body>
-<header id="hd">
-<button class="ib" id="mn" data-menu="1" aria-label="المواضيع">☰</button>
-<button class="ib" id="bk" data-bk="1" hidden>→</button>
-<div class="brand" id="br"><i></i>Knowledge Hub</div>
-<div class="sw" id="sw" hidden><div class="fld"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="ابحث…" autocomplete="off"><button class="cx" hidden>✕</button></div><div class="ac"></div></div>
-</header>
-<div id="dr" hidden></div>
-<div id="seg" hidden><button data-s="res">النتائج</button><button data-s="net">الشبكة</button></div>
-<main>
-<div class="v on" id="home"></div><div class="v" id="explore"></div><div class="v" id="saved"></div><div class="v" id="cat"></div><div class="v" id="res"></div><div class="v" id="art"></div>
-<div class="v" id="net"><div id="nw"><canvas id="c"></canvas><div class="hud" id="hud"></div><div id="sheet"></div></div></div>
+:root{--ac:#6556e8;--g:#0b8a62;--tx:#1f2440;--mu:#6b7493;--bd:#e3e6f3}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f5f6fc;color:var(--tx);font:15px/1.6 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 40px}
+main{max-width:680px;margin:auto;padding:14px}
+h1{margin:14vh 0 20px;text-align:center;direction:ltr;font:700 30px ui-monospace,Menlo,monospace;cursor:pointer}h1 b{color:var(--g)}
+.has h1{margin:4px 0 12px;font-size:20px}
+form{position:relative;display:flex;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:30px;padding:7px 8px 7px 16px;box-shadow:0 6px 24px #6556e81f}
+form:focus-within{border-color:var(--ac)}
+input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;color:inherit;padding-inline-start:10px}
+button,.btn{font:inherit;font-size:13px;border:1px solid var(--bd);background:#fff;color:inherit;border-radius:20px;padding:6px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+form>button{background:var(--ac);border:0;color:#fff;padding:8px 18px}
+#ac{position:absolute;top:110%;inset-inline:0;background:#fff;border-radius:18px;box-shadow:0 12px 32px #0002;overflow:hidden;z-index:5}
+#ac div{padding:10px 18px;border-bottom:1px solid var(--bd);cursor:pointer}
+.row{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}.row>*{flex:none}
+.home{flex-wrap:wrap;justify-content:center}
+#tabs .on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:14px 16px;margin-bottom:12px;overflow:hidden}
+.card a.t{color:#2457c5;font-size:18px;text-decoration:none;display:block}
+.card small{color:var(--g);display:block;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{margin:4px 0 8px;color:#4b5370}
+.th{float:left;width:86px;height:86px;object-fit:cover;border-radius:12px;margin-inline-start:12px}
+.hero img{width:100%;max-height:260px;object-fit:cover;border-radius:12px}.hero h2{margin:8px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid a img,video{width:100%;border-radius:14px;background:#dfe2f0;display:block}.grid a img{height:150px;object-fit:cover}
+h3{margin:18px 2px 8px;font-size:15px}
+svg{width:100%;background:#fff;border:1px solid var(--bd);border-radius:18px}
+svg line{stroke:#c3c9dd}svg g{cursor:pointer}svg text{font-size:12px;fill:var(--tx);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.mu{color:var(--mu);text-align:center;padding:14px}
+</style></head><body><main>
+<h1 id="logo"><b>&lt;</b>Knowledge Hub<b>/&gt;</b></h1>
+<form id="f"><input id="q" placeholder="ابحث في أي شيء…" autocomplete="off" maxlength="100"><button>بحث</button><div id="ac" hidden></div></form>
+<div class="row" id="tabs" hidden></div><div id="out"></div>
 </main>
-<nav id="tb">
-<button data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
-<button data-v="explore"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>استكشف</button>
-<button data-v="net"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l8 1M7 8l4 8M17 10l-4 6"/></svg>الشبكة</button>
-<button data-v="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>المحفوظات</button>
-</nav>
 <script>
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const MEM={},ls=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return MEM[k]||[]}},ss=(k,v)=>{MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
-const CC={"ألعاب سوني":["#5c8dff","#e8efff","🎮"],"ألعاب":["#ff9a4d","#fff0e3","🤠"],"أفلام":["#d6337a","#ffe9f2","🎬"],"مسلسلات":["#b197fc","#f1ecff","📺"],"كتب":["#0b8a62","#e3f7ef","📚"]},CATS=Object.keys(CC),sty=c=>`--cc:${CC[c][0]};--tint:${CC[c][1]}`;
-const COL=["#5c8dff","#ff9a4d","#d6337a","#0b8a62","#b197fc","#4dd4e6"];
-const R=[
-["⚔️","ألعاب سوني","God of War","God of War 2018","god of war كريتوس kratos اتريوس سوني ps4 ps5 ragnarok","مغامرة كريتوس في أرض الأساطير الإسكندنافية","لعبة من Santa Monica Studio صدرت عام 2018 على PS4، وتتابع كريتوس مع ابنه أتريوس بكاميرا واحدة متصلة بلا قطع.",
-[["Characters","الشخصيات",["Kratos","محارب إسبرطي سابق"],["Atreus","ابنه الذي يرافقه"]],["Weapons","الأسلحة",["Leviathan Axe","فأس متجمدة ترجع ليده"],["Blades of Chaos","سيوف سلاسل من الأجزاء القديمة"]],["World","العالم",["Norse myths","أساطير الفايكنغ"],["Midgard","عالم البشر"]]],
-["The Last of Us","Ghost of Tsushima","Spider-Man"],[["Kratos","Leviathan Axe","wields"],["Kratos","Blades of Chaos","wields"],["Atreus","Kratos","son-of"],["Norse myths","Midgard","contains"]]],
-["🍄","ألعاب سوني","The Last of Us","The Last of Us","last of us joel ellie naughty dog جويل إيلي ناوتي دوغ cordyceps","نجاة في عالم أصابه فطر الكورديسيبس","من Naughty Dog، صدرت عام 2013 على PS3، وتدور حول جويل وإيلي في عالم مدمَّر بعد وباء فطري.",
-[["Characters","الشخصيات",["Joel","مهرّب يتحول لحارس"],["Ellie","فتاة مناعتها غامضة"]],["World","العالم",["Cordyceps","فطر يحوّل المصابين"],["Clickers","مصابون يرون بالصدى"]],["Adaptations","الاقتباسات",["HBO series","مسلسل 2023"],["Part II","الجزء الثاني 2020"]]],
-["God of War","Spider-Man","Breaking Bad"],[["Joel","Ellie","protects"],["Cordyceps","Clickers","creates"],["HBO series","Joel","adapts"],["Part II","Ellie","follows"]]],
-["🕷️","ألعاب سوني","Marvel's Spider-Man","Marvel's Spider-Man","spider man سبايدرمان بيتر باركر insomniac miles morales marvel","بيتر باركر يتأرجح في نيويورك","من Insomniac Games، صدرت عام 2018 على PS4، وتشتهر بالتأرجح السلس بين ناطحات السحاب.",
-[["Hero","البطل",["Peter Parker","شاب يحمل قوى العنكبوت"],["Web-swinging","التأرجح بين المباني"]],["Villains","الأشرار",["Doctor Octopus","عالم بأذرع ميكانيكية"],["Mister Negative","زعيم عصابة"]],["Series","السلسلة",["Miles Morales","ظهر عام 2020"],["Spider-Man 2","صدرت عام 2023"]]],
-["God of War","The Last of Us","The Matrix"],[["Doctor Octopus","Peter Parker","mentor-of"],["Miles Morales","Spider-Man 2","returns"],["Mister Negative","Peter Parker","opposes"]]],
-["🗡️","ألعاب سوني","Ghost of Tsushima","Ghost of Tsushima","ghost of tsushima جين ساكاي ساموراي samurai sucker punch يابان","ساموراي في وجه الغزو المغولي","من Sucker Punch، صدرت عام 2020، وتدور في جزيرة تسوشيما اليابانية خلال الغزو المغولي.",
-[["Hero","البطل",["Jin Sakai","ساموراي يتحول لـ«الشبح»"],["Ghost stance","أسلوب القتال الخفي"]],["Setting","المكان",["Tsushima","الجزيرة اليابانية"],["Mongol invasion","الغزو المغولي"]],["Style","الأسلوب",["Kurosawa mode","فلتر أبيض وأسود سينمائي"],["Katana duels","مبارزات السيوف"]]],
-["God of War","Red Dead Redemption 2","Spider-Man"],[["Jin Sakai","Katana duels","masters"],["Mongol invasion","Tsushima","hits"],["Kurosawa mode","Katana duels","frames"]]],
-["🏎️","ألعاب سوني","Gran Turismo","Gran Turismo","gran turismo gt7 سباقات سيارات polyphony yamauchi سباق","محاكي القيادة الأشهر على بلاي ستيشن","سلسلة من Polyphony Digital بدأت عام 1997 على PS1، وتعتمد على سيارات حقيقية مرخّصة.",
-[["Studio","الاستوديو",["Polyphony Digital","المطوّر"],["Kazunori Yamauchi","مبتكر السلسلة"]],["Series","السلسلة",["GT1","صدرت عام 1997"],["GT7","صدرت عام 2022"]],["Cars","السيارات",["Licensed cars","طرازات حقيقية"],["Nürburgring","حلبة ألمانية شهيرة"]]],
-["PlayStation","God of War","Spider-Man"],[["Kazunori Yamauchi","Polyphony Digital","leads"],["GT1","GT7","evolves-to"],["Licensed cars","Nürburgring","race-on"]]],
-["🎮","ألعاب سوني","PlayStation","PlayStation","playstation ps1 ps2 ps3 ps4 ps5 sony بلايستيشن سوني dualsense","منصة ألعاب من سوني","سلسلة أجهزة بدأت عام 1994 في اليابان، وصدر PS5 عام 2020.",
-[["Consoles","الأجهزة",["PS1","صدر عام 1994"],["PS5","صدر عام 2020"]],["Controller","ذراع التحكم",["DualShock","ذراع الاهتزاز"],["DualSense","تغذية لمسية"]],["Studios","الاستوديوهات",["Naughty Dog","صنعوا The Last of Us"],["Santa Monica","صنعوا God of War"]]],
-["God of War","The Last of Us","Gran Turismo"],[["DualShock","DualSense","evolves-to"],["PS1","PS5","evolves-to"],["Naughty Dog","PS5","ships-on"],["Santa Monica","PS5","ships-on"]]],
-["🤠","ألعاب","Red Dead Redemption 2","Red Dead Redemption 2","red dead redemption rdr2 rdr ريد ديد آرثر مورغان rockstar غرب","ملحمة الغرب الأمريكي من Rockstar","صدرت عام 2018، وتدور أحداثها عام 1899 مع آرثر مورغان وعصابة دَتش فان دير ليند.",
-[["Characters","الشخصيات",["Arthur Morgan","بطل القصة"],["Dutch","زعيم العصابة"]],["World","العالم",["Wild West 1899","نهاية عصر الغرب"],["Saint Denis","مدينة كبيرة في اللعبة"]],["Systems","الأنظمة",["Honor","نظام يتأثر بأفعالك"],["Dead Eye","تباطؤ للتصويب"]]],
-["The Witcher 3","Ghost of Tsushima","Game of Thrones"],[["Arthur Morgan","Dutch","follows"],["Honor","Arthur Morgan","shapes"],["Dead Eye","Arthur Morgan","skill-of"],["Saint Denis","Wild West 1899","in"]]],
-["🐺","ألعاب","The Witcher 3","The Witcher 3: Wild Hunt","witcher ويتشر جيرالت geralt ciri gwent cd projekt","صائد وحوش في عالم مفتوح ضخم","من CD Projekt Red، صدرت عام 2015، مقتبسة من روايات أندجي سابكوفسكي.",
-[["Characters","الشخصيات",["Geralt","صائد الوحوش"],["Ciri","ابنته بالتبني"]],["Gameplay","اللعب",["Gwent","لعبة ورق داخل اللعبة"],["Signs","سحر بسيط للقتال"]],["Source","المصدر",["Sapkowski","مؤلف الروايات"],["Netflix series","مسلسل 2019"]]],
-["Red Dead Redemption 2","Game of Thrones","Dune"],[["Geralt","Ciri","guards"],["Sapkowski","Geralt","created"],["Netflix series","Geralt","adapts"],["Gwent","Geralt","plays"]]],
-["🌀","أفلام","Inception","Inception","inception انسبشن نولان nolan ديكابريو حلم dream","سرقة الأفكار داخل الأحلام","فيلم من إخراج كريستوفر نولان عام 2010، يدخل فيه فريق إلى أحلام الناس لزرع فكرة.",
-[["Concept","الفكرة",["Dream layers","أحلام داخل أحلام"],["Totem","أداة تتحقق من الواقع"]],["Cast","الأبطال",["Cobb","قائد الفريق بأداء ديكابريو"],["Arthur","منسّق العملية"]],["Crew","الصنّاع",["Nolan","المخرج"],["Hans Zimmer","موسيقى الفيلم"]]],
-["Interstellar","The Matrix","Dune"],[["Nolan","Dream layers","designs"],["Hans Zimmer","Dream layers","scores"],["Totem","Cobb","guards"],["Cobb","Arthur","leads"]]],
-["🚀","أفلام","Interstellar","Interstellar","interstellar انترستلر نولان black hole ثقب اسود كوبر matthew","رحلة عبر ثقب دودي لإنقاذ البشرية","فيلم نولان عام 2014، استشار فيه الفيزيائي كيب ثورن لتصوير الثقب الأسود بدقة علمية.",
-[["Science","العلم",["Gargantua","الثقب الأسود في الفيلم"],["Time dilation","الوقت يمرّ أبطأ قرب الجاذبية"]],["Story","القصة",["Cooper","الطيّار الأب"],["Murph","ابنته العالمة"]],["Crew","الصنّاع",["Kip Thorne","المستشار العلمي"],["Hans Zimmer","موسيقى بالأورغن"]]],
-["Inception","The Matrix","Dune"],[["Kip Thorne","Gargantua","designed"],["Gargantua","Time dilation","causes"],["Cooper","Murph","father-of"],["Time dilation","Murph","ages"]]],
-["💊","أفلام","The Matrix","The Matrix","matrix ماتريكس نيو neo morpheus wachowski red pill كيانو","واقع تحاكيه الآلات","فيلم الأختين واتشوفسكي عام 1999، يكتشف فيه المبرمج نيو أن العالم محاكاة.",
-[["Concept","الفكرة",["Red pill","اختيار رؤية الحقيقة"],["Simulation","عالم تصنعه الآلات"]],["Characters","الشخصيات",["Neo","المختار"],["Morpheus","قائد المتمردين"]],["Tech","التقنية",["Bullet time","لقطة تدور حول الحدث المتجمد"],["Wire-fu","قتال سلكي"]]],
-["Inception","Interstellar","Spider-Man"],[["Morpheus","Red pill","offers"],["Neo","Simulation","escapes"],["Bullet time","Wire-fu","pairs"],["Neo","Morpheus","trained-by"]]],
-["🧪","مسلسلات","Breaking Bad","Breaking Bad","breaking bad بريكنغ باد والتر وايت walter white jesse هايزنبرغ heisenberg","مدرّس كيمياء يتحوّل لملك مخدرات","مسلسل من إنتاج Vince Gilligan عُرض بين 2008 و2013، ويدور حول والتر وايت.",
-[["Characters","الشخصيات",["Walter White","مدرّس كيمياء"],["Jesse Pinkman","شريكه السابق"]],["Setting","المكان",["Albuquerque","مدينة في نيو مكسيكو"],["Los Pollos","واجهة مطاعم الدجاج"]],["Universe","العالم",["Better Call Saul","مسلسل موازٍ"],["El Camino","فيلم ختامي"]]],
-["Stranger Things","Game of Thrones","Black Mirror"],[["Walter White","Jesse Pinkman","partners"],["Los Pollos","Albuquerque","in"],["Better Call Saul","Walter White","prequel-to"]]],
-["🐉","مسلسلات","Game of Thrones","Game of Thrones","game of thrones جيم اوف ثرونز عرش الحديد westeros stark lannister hbo","صراع العروش في ويستروس","مسلسل HBO عُرض بين 2011 و2019، مقتبس من «أغنية الجليد والنار» لجورج آر. آر. مارتن.",
-[["Houses","البيوت",["Stark","حكام الشمال"],["Lannister","أغنى بيوت ويستروس"]],["World","العالم",["Westeros","القارة الرئيسية"],["The Wall","جدار جليدي ضخم"]],["Source","المصدر",["George R. R. Martin","المؤلف"],["Song of Ice and Fire","سلسلة الروايات"]]],
-["The Witcher 3","Breaking Bad","Dune"],[["Stark","The Wall","guards"],["George R. R. Martin","Song of Ice and Fire","wrote"],["Westeros","The Wall","contains"],["Lannister","Westeros","rules"]]],
-["🔦","مسلسلات","Stranger Things","Stranger Things","stranger things سترينجر ثينغز eleven الفين netflix hawkins upside down","أسرار هوكينز والعالم المقلوب","مسلسل Netflix من الأخوين دافر بدأ عام 2016، وتدور أحداثه في الثمانينيات.",
-[["Characters","الشخصيات",["Eleven","فتاة بقدرات ذهنية"],["Dustin","من مجموعة الأصدقاء"]],["World","العالم",["Hawkins","بلدة في إنديانا"],["Upside Down","بُعد مظلم موازٍ"]],["Style","الأسلوب",["80s nostalgia","موسيقى وأزياء الثمانينيات"],["D&D","لعبة أدوار تُلهم الأسماء"]]],
-["Breaking Bad","Black Mirror","The Matrix"],[["Eleven","Upside Down","fights"],["Hawkins","Upside Down","hides"],["Dustin","D&D","plays"]]],
-["📖","كتب","Dune","Dune","dune ديون frank herbert arrakis spice بول paul fremen villeneuve","ملحمة الخيال العلمي على كوكب الصحراء","رواية فرانك هربرت (1965)، تدور حول الصراع على «التابل» في كوكب أراكيس.",
-[["Planet","الكوكب",["Arrakis","كوكب الصحراء"],["Spice","التابل المطلوب كونياً"]],["Characters","الشخصيات",["Paul Atreides","الوريث"],["Fremen","سكان الصحراء"]],["Adaptations","الاقتباسات",["Villeneuve","فيلم 2021"],["Lynch","فيلم 1984"]]],
-["Interstellar","Game of Thrones","1984"],[["Spice","Arrakis","found-on"],["Paul Atreides","Fremen","joins"],["Villeneuve","Paul Atreides","adapts"]]],
-["👁️","كتب","1984","1984","1984 جورج اورويل orwell big brother الاخ الاكبر newspeak dystopia ديستوبيا","رواية المراقبة والسلطة المطلقة","رواية جورج أورويل (1949) عن مجتمع شمولي يراقب فيه «الأخ الأكبر» كل شيء.",
-[["Concepts","المفاهيم",["Big Brother","الحاكم الذي يراقب الجميع"],["Newspeak","لغة تُقلّص التفكير"]],["Characters","الشخصيات",["Winston Smith","بطل يتمرد"],["Julia","حبيبته"]],["Themes","الأفكار",["Surveillance","المراقبة"],["Thoughtcrime","جريمة التفكير"]]],
-["Dune","The Matrix","Harry Potter"],[["Big Brother","Surveillance","uses"],["Newspeak","Thoughtcrime","limits"],["Winston Smith","Julia","loves"],["Winston Smith","Big Brother","opposes"]]],
-["⚡","كتب","Harry Potter","Harry Potter","harry potter هاري بوتر hogwarts هوجورتس rowling voldemort فولدمورت","فتى ساحر في مدرسة السحر","سلسلة جيه كيه رولينغ، صدر أول كتبها عام 1997 وتتألف من 7 كتب.",
-[["Characters","الشخصيات",["Harry Potter","الفتى الذي نجا"],["Hermione","أذكى الأصدقاء"]],["Places","الأماكن",["Hogwarts","مدرسة السحر"],["Diagon Alley","سوق السحرة"]],["Story","القصة",["Voldemort","الساحر الشرير"],["Horcruxes","أجزاء روحه المخبأة"]]],
-["1984","The Witcher 3","Stranger Things"],[["Harry Potter","Voldemort","opposes"],["Voldemort","Horcruxes","created"],["Harry Potter","Hermione","friends"],["Hogwarts","Diagon Alley","starts-at"]]]];
-const DB=R.map(a=>({ic:a[0],c:a[1],t:a[2],en:a[3],k:a[4],d:a[5],x:a[6],b:a[7],r:a[8],xl:a[9],txt:a[7].map(b=>b.slice(0,2).join(" ")+" "+b.slice(2).map(l=>l.join(" ")).join(" ")).join(" ")})),G=n=>DB.find(o=>o.t===n);
-const related=n=>{const o=G(n);return o?o.r.filter(G):[]},daily=()=>DB[Math.floor(Date.now()/864e5)%DB.length];
-let q="",ent=null,off=0,hits=[],flt="",cur="home",stk=[];
-function srch(s){const w=norm(s).split(/\s+/).filter(Boolean);return DB.map(o=>{const ti=norm(o.t+" "+o.en),k=norm(o.k+" "+o.c),b=norm(o.x+" "+o.d+" "+o.txt);let sc=0;w.forEach(x=>{if(ti.includes(x))sc+=10;if(ti.startsWith(x))sc+=5;if(k.includes(x))sc+=6;if(b.includes(x))sc+=2});return[o,sc]}).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]).map(a=>a[0])}
-function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[n]}
-function fz(s){let best=null,bd=9;norm(s).split(/\s+/).filter(x=>x.length>2).forEach(w=>DB.forEach(o=>norm(o.t+" "+o.en+" "+o.k).split(/\s+/).forEach(k=>{if(k.length<3)return;const d=lev(w,k);if(d<bd&&d<=(w.length>5?2:1)){bd=d;best=o}})));return best}
-function show(v){cur=v;document.querySelectorAll(".v").forEach(e=>e.classList.toggle("on",e.id==v));const tp=["home","explore","saved"].includes(v);$("#bk").hidden=tp;$("#br").hidden=!tp;$("#sw").hidden=tp;$("#seg").hidden=!["res","net"].includes(v);
-document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.s==v));document.querySelectorAll("#tb button").forEach(b=>b.classList.toggle("on",b.dataset.v==({res:"home",art:"home",cat:"explore"}[v]||v)));document.querySelectorAll(".ac").forEach(b=>b.style.display="none");
-if(v=="net"){if(!ent||!G(ent))ent=daily().t;$("#q").value=ent;$("#net").appendChild($("#nw"));rs();buildNet()}else if(v=="res"&&$("#slot")){$("#slot").appendChild($("#nw"));rs();buildNet()}document.querySelector("main").scrollTop=0}
-const nav=v=>{if(v!=cur)stk.push(cur);show(v)},back=()=>show(stk.pop()||"home");
-const ch=(a,k)=>a.map(x=>`<button class="chip" data-${k}="${esc(x)}">${esc(x)}</button>`).join("");
-const rowEl=(o,n)=>`<button class="row" data-g="${esc(o.t)}" style="${sty(o.c)}">${n?`<span class="n">${n}</span>`:""}<span class="tile">${o.ic}</span><span><b>${esc(o.t)}</b><small>${o.c}</small></span></button>`;
-function attach(i){const w=i.closest(".sw"),box=w.querySelector(".ac"),cx=w.querySelector(".cx");const upd=()=>{if(cx)cx.hidden=!i.value};
-i.oninput=()=>{upd();const v=norm(i.value.trim());if(!v){box.style.display="none";return}let m=DB.filter(o=>norm(o.t+" "+o.en+" "+o.k).includes(v)).slice(0,6);
-box.innerHTML=m.length?m.map(o=>`<div data-g="${esc(o.t)}"><span>${o.ic}</span><b>${esc(o.t)}</b><small>${o.c}</small></div>`).join(""):(f=>f?`<div data-q="${esc(f.t)}">هل تقصد: <b>${esc(f.t)}</b>؟</div>`:"")(fz(v));box.style.display=box.innerHTML?"block":"none"};
-i.onkeydown=e=>{if(e.key=="Enter"){i.blur();run(i.value)}};if(cx)cx.onclick=()=>{i.value="";upd();box.style.display="none";i.focus()}}
-const hist=h=>`<div class="hl">${h.map(x=>`<span class="hc"><button data-q="${esc(x)}">${esc(x)}</button><button class="del" data-del="${esc(x)}" aria-label="حذف">✕</button></span>`).join("")}</div>`;
-function menu(){const d=$("#dr");if(!d.hidden){d.hidden=true;return}d.innerHTML=`<p>ابحث في هذه المواضيع</p>`+CATS.map(c=>`<div style="${sty(c)}"><button class="dh" data-c="${c}">${CC[c][2]} ${c}</button><div class="ch">${DB.filter(o=>o.c==c).map(o=>`<button class="dl" data-g="${esc(o.t)}">${esc(o.t)}</button>`).join("")}</div></div>`).join("");d.hidden=false}
-function home(){stk=[];const h=ls("kh").filter(x=>G(x)||srch(x).length).slice(0,6),sv=ls("ks").filter(G).slice(0,4);
-const logo=`<b>&lt;</b>Knowledge Hub<b>/&gt;</b><i>_</i>`;
-$("#home").innerHTML=`<div class="ctr"><h1 class="logo" dir="ltr">${logo}</h1><p class="tag">// search(games, movies, series, books)</p><div class="sw big"><div class="fld"><span class="pr" aria-hidden="true">&gt;</span><input id="hq" placeholder="ابحث عن لعبة أو فيلم أو كتاب…" autocomplete="off"><button class="cx" hidden>✕</button><button class="go" id="hgo">run ⏎</button></div><div class="ac"></div></div>
-${sv.length?`<div class="hl">${sv.map(x=>`<span class="hc sv"><button data-g="${esc(x)}">★ ${esc(x)}</button></span>`).join("")}</div>`:""}
-${h.length?`${hist(h)}<button class="clr" id="clr" data-home="1">مسح السجل</button>`:""}</div>`;
-show("home");attach($("#hq"));$("#hgo").onclick=()=>run($("#hq").value)}
-function explore(){stk=[];$("#explore").innerHTML=`<div class="hero"><h1 style="font-size:26px">استكشف</h1></div>`+CATS.map(c=>`<div class="sec"><h2>${CC[c][2]} ${c}</h2><span>${DB.filter(o=>o.c==c).length} مواضيع</span></div><div class="hs">${DB.filter(o=>o.c==c).map(o=>`<button class="card" data-g="${esc(o.t)}" style="${sty(c)}"><span class="tile">${o.ic}</span><b>${esc(o.t)}</b><small>${esc(o.d)}</small></button>`).join("")}</div>`).join("");show("explore")}
-function saved(){stk=[];const s=ls("ks").filter(G),h=ls("kh").filter(x=>G(x)||srch(x).length);
-$("#saved").innerHTML=`<div class="hero"><h1 style="font-size:26px">المحفوظات</h1></div>${s.length?s.map(x=>rowEl(G(x))).join(""):`<div class="mut">لم تحفظ شيئاً بعد.<br>اضغط «حفظ» في أي موضوع ليظهر هنا.</div>`}${h.length?`<div class="sec"><h2>سجل البحث</h2><button class="chip" id="clr">مسح</button></div>${hist(h)}`:""}`;show("saved")}
-function cat(c){$("#cat").innerHTML=`<div class="sec"><h2>${CC[c][2]} ${c}</h2><span>${DB.filter(o=>o.c==c).length} مواضيع</span></div>`+DB.filter(o=>o.c==c).map(o=>rc(o)).join("");nav("cat")}
-const rc=(o,sn)=>`<div class="res" data-t="${esc(o.t)}" style="${sty(o.c)}"><span class="tile">${o.ic}</span><span><span class="tg">${o.c}</span><h3>${esc(o.t)}</h3><p>${sn||esc(o.d)}</p><div class="br">${o.b.map(b=>esc(b[0])).join(" · ")}</div></span></div>`;
-function park(){const n=$("#nw"),h=$("#net");if(n&&h&&n.parentNode!==h)h.appendChild(n)}
-const gr=(o,sn)=>`<div class="gr" style="${sty(o.c)}"><div class="gu"><i>${o.ic}</i><div><b>Knowledge Hub</b><span>knowledge-hub › ${o.c} › ${esc(o.en)}</span></div></div><a class="gt" href="#" data-t="${esc(o.t)}">${esc(o.t)} — ${esc(o.d)}</a><p class="gs">${sn}</p><div class="gl">${o.b.slice(0,4).map(b=>`<button data-sl="${esc(o.t)}|${esc(b[0])}"><b>${esc(b[0])}</b><small>${esc(b[1])}</small></button>`).join("")}</div></div>`;
-const cache = new Map();
-const TTL = 10 * 60 * 1000;
-const clean = s => String(s || "").replace(/<[^>]*>/g, "").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, "&");
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const TABS={all:"الكل",img:"صور",vid:"مقاطع",net:"🕸 الشبكة",books:"كتب",tv:"مسلسلات"};
+let q="",tab="all",run=0,items=[];
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+const lang=s=>/[\u0600-\u06FF]/.test(s)?"ar":"en";
+const api=(host,o)=>get(`https://${host}/w/api.php?`+new URLSearchParams({action:"query",format:"json",origin:"*",...o}));
+const pages=d=>Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index);
+const wiki=async(s,n=10,off=0)=>pages(await api(lang(s)+".wikipedia.org",{generator:"search",gsrsearch:s,gsrlimit:n,gsroffset:off,prop:"pageimages|extracts|info",exintro:1,explaintext:1,exsentences:3,exlimit:n,piprop:"thumbnail",pithumbsize:600,pilimit:n,inprop:"url"}));
+// الصور والمقاطع أغنى بالإنجليزي، فنترجم العنوان العربي
+async function english(s){if(lang(s)=="en")return s;try{const p=pages(await api("ar.wikipedia.org",{generator:"search",gsrsearch:s,gsrlimit:1,prop:"langlinks",lllang:"en"}))[0];return p.langlinks[0]["*"]}catch(e){return s}}
+const media=async(s,type,n)=>pages(await api("commons.wikimedia.org",{generator:"search",gsrnamespace:6,gsrlimit:n,gsrsearch:`${await english(s)} filetype:${type}`,prop:"videoinfo",viprop:"url|derivatives",viurlwidth:400})).filter(p=>p.videoinfo);
 
-async function getJSON(url) {
-  const r = await fetch(url, {
-    signal: AbortSignal.timeout(8000)
-  });
-  if (!r.ok) throw new Error("HTTP " + r.status);
-  return r.json();
-}
+const card=r=>`<div class="card">${r.img?`<img class="th" src="${esc(r.img)}" alt="" loading="lazy">`:""}<small>${esc(r.url)}</small><a class="t" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><p>${esc(r.text)}</p><button data-save="${items.push(r)-1}">${load("saved").some(x=>x.url==r.url)?"★ محفوظ":"☆ حفظ"}</button></div>`;
+const fromWiki=p=>({title:p.title,url:p.fullurl,text:p.extract,img:p.thumbnail?.source});
+const images=l=>`<div class="grid">${l.map(p=>`<a href="${esc(p.videoinfo[0].descriptionurl)}" target="_blank" rel="noopener"><img loading="lazy" alt="${esc(p.title)}" src="${esc(p.videoinfo[0].thumburl)}"></a>`).join("")}</div>`;
+const videos=l=>l.map(p=>{const v=p.videoinfo[0];return `<div class="card"><video controls playsinline preload="none" poster="${esc(v.thumburl)}">${(v.derivatives||[{src:v.url}]).map(d=>`<source src="${esc(d.src)}" type="${esc(d.type)}">`).join("")}</video><p dir="auto">${esc(p.title.replace(/^File:|\.\w+$/g,""))}</p></div>`}).join("");
+const none='<div class="mu">ما فيش نتائج</div>';
 
-const sources = {
-  wiki: async q => {
-    const lang = /[\u0600-\u06FF]/.test(q) ? "ar" : "en";
-    const d = await getJSON(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=10&srsearch=${encodeURIComponent(q)}`);
-    return d.query.search.map(x => ({
-      title: x.title,
-      url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g, "_"))}`,
-      text: clean(x.snippet)
-    }));
-  },
-  books: async q => {
-    const d = await getJSON(`https://openlibrary.org/search.json?limit=10&q=${encodeURIComponent(q)}`);
-    return d.docs.map(x => ({
-      title: x.title,
-      url: "https://openlibrary.org" + x.key,
-      text: [(x.author_name || []).slice(0, 3).join(", "), x.first_publish_year].filter(Boolean).join(" · ")
-    }));
-  },
-  tv: async q => {
-    const d = await getJSON(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(q)}`);
-    return d.map(({ show }) => ({ title: show.name, url: show.url, text: clean(show.summary).slice(0, 220) }));
-  }
+const view={
+ async all(add){
+  const [w,m]=await Promise.all([wiki(q),media(q,"bitmap",4).catch(()=>[])]);
+  if(!w.length)return add(none);
+  const h=w[0];
+  add(`<div class="card hero">${h.thumbnail?`<img src="${esc(h.thumbnail.source)}" alt="">`:""}<h2>${esc(h.title)}</h2><p>${esc(h.extract)}</p><a class="btn" href="${esc(h.fullurl)}" target="_blank" rel="noopener">اقرأ المقال كامل</a></div>`
+  +(m.length?`<h3>صور</h3>${images(m)}`:"")+`<h3>النتائج</h3>${w.map(p=>card(fromWiki(p))).join("")}<div class="mu"><button id="more" data-off="10">المزيد من النتائج</button></div>`)},
+ async img(add){const l=await media(q,"bitmap",30);add(l.length?images(l):none)},
+ async vid(add){const l=await media(q,"video",10);add((videos(l)||none)+`<div class="mu"><a class="btn" target="_blank" rel="noopener" href="https://m.youtube.com/results?search_query=${encodeURIComponent(q)}">▶ ابحث في يوتيوب</a></div>`)},
+ async books(add){const d=await get("https://openlibrary.org/search.json?limit=15&q="+encodeURIComponent(q));add(d.docs.map(b=>card({title:b.title,url:"https://openlibrary.org"+b.key,text:[b.author_name?.[0],b.first_publish_year].filter(Boolean).join(" · "),img:b.cover_i&&`https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg`})).join("")||none)},
+ async tv(add){const d=await get("https://api.tvmaze.com/search/shows?q="+encodeURIComponent(await english(q)));add(d.map(({show:s})=>card({title:s.name,url:s.url,text:String(s.summary||"").replace(/<[^>]*>/g,"").slice(0,200),img:s.image?.medium})).join("")||none)},
+ async net(add,id){
+  const first=(await wiki(q,8)).map(p=>p.title);if(id!=run)return;
+  if(!first.length)return add(none);
+  const nodes=[{t:q,x:180,y:230,c:"#6556e8",r:16,open:true}],edges=[],COL=["#5c8dff","#ff9a4d","#d6337a","#0b8a62"];
+  const grow=(from,list,rad,base,spread)=>list.filter(t=>!nodes.some(n=>n.t==t)).forEach((t,i,a)=>{const g=base+spread*(i+.5)/a.length-spread/2;
+   nodes.push({t,x:Math.max(30,Math.min(330,from.x+rad*Math.cos(g))),y:Math.max(20,Math.min(440,from.y+rad*Math.sin(g)*1.2)),c:COL[nodes.length%4],r:10,a:g});edges.push([from,nodes.at(-1)])});
+  grow(nodes[0],first,125,-Math.PI/2,Math.PI*2);
+  add(`<svg viewBox="0 0 360 465"></svg><div class="mu">اضغط عقدة باش تتفرع، واضغطها مرة ثانية باش تبحث عليها</div>`);
+  const svg=$("#out svg");
+  const draw=()=>svg.innerHTML=edges.map(([a,b])=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`).join("")+nodes.map((n,i)=>`<g data-n="${i}"><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${n.c}"/><text x="${n.x}" y="${n.y+n.r+13}" text-anchor="middle">${esc(n.t.length>18?n.t.slice(0,17)+"…":n.t)}</text></g>`).join("");
+  draw();
+  svg.onclick=async e=>{const g=e.target.closest("g");if(!g)return;const n=nodes[g.dataset.n];
+   if(n.open)return search(n.t,"net");n.open=true;n.r=14;
+   try{grow(n,(await wiki("morelike:"+n.t,4).catch(()=>[])).map(p=>p.title),70,n.a,2.4)}catch(e){}
+   if(lang(n.t)=="ar"&&!edges.some(x=>x[0]==n)){grow(n,(await wiki(n.t,5)).map(p=>p.title),70,n.a,2.4)}draw()}}
 };
 
-async function search(q, type) {
-  const key = type + "|" + q.toLowerCase();
-  const hit = cache.get(key);
-  if (hit && Date.now() - hit.at < TTL) return hit.data;
-  const names = sources.hasOwnProperty(type) ? [type] : Object.keys(sources);
-  const done = await Promise.allSettled(names.map(n => sources[n](q)));
-  const lists = done.map((d, i) => d.status === "fulfilled" ? d.value.map(x => ({ ...x, source: names[i] })) : []);
-  const results = [];
-  // خلط المصادر: الأول من كل مصدر، ثم الثاني، وهكذا
-  for (let i = 0; i < 10; i++) for (const l of lists) if (l[i]) results.push(l[i]);
-  const failed = names.filter((n, i) => done[i].status === "rejected");
-  const data = { results, failed };
-  if (!failed.length) {
-    if (cache.size > 500) cache.clear();
-    cache.set(key, { at: Date.now(), data });
-  }
-  return data;
+async function show(){
+ const id=++run,out=$("#out");items=[];
+ $("#tabs").hidden=false;$("#tabs").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" class="${k==tab?"on":""}">${v}</button>`).join("");
+ out.innerHTML='<div class="mu">جاري البحث…</div>';
+ try{await view[tab](h=>{if(id==run)out.innerHTML=h},id)}catch(e){if(id==run)out.innerHTML='<div class="mu">تعذر الاتصال، جرب مرة ثانية</div>'}
 }
-
-if (!AbortSignal.timeout) AbortSignal.timeout = ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
-
-async function web(s){const box=document.createElement("div");box.innerHTML=`<div class="sec"><h2>🌐 من الإنترنت</h2></div><div class="mut">جاري البحث…</div>`;$("#res").appendChild(box);
-const N={wiki:["ويكيبيديا","#5c8dff","W"],books:["كتب","#0b8a62","📚"],tv:["مسلسلات","#d6337a","📺"]};
-try{const d=await search(s,"all");box.lastChild.remove();box.insertAdjacentHTML("beforeend",d.results.map(r=>`<div class="gr" style="--cc:${N[r.source][1]}"><div class="gu"><i>${N[r.source][2]}</i><div><span>${N[r.source][0]}</span></div></div><a class="gt" data-web href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><p class="gs">${esc(r.text)}</p></div>`).join("")||`<div class="mut">ما فيش نتائج من الإنترنت</div>`);
-if(d.failed.length)box.insertAdjacentHTML("beforeend",`<div class="mut">تعذر الوصول إلى: ${d.failed.map(n=>N[n][0]).join("، ")}</div>`)}catch(e){box.lastChild.textContent="صار خطأ في الاتصال"}}
-function go(t,s,m,dy){const o=G(t);if(!o)return;park();const t0=performance.now();q=dy||s||t;ss("kh",[s||t,...ls("kh").filter(x=>x!=(s||t))].slice(0,12));ent=t;off=0;flt="";hits=[o];const ms=((performance.now()-t0)/1000+.011).toFixed(3),cs=[...new Set(hits.map(x=>x.c))];
-$("#res").innerHTML=`<div class="rh">${dy?`<div class="dym">نعرض نتائج <b>${esc(dy)}</b> <span>· لم نجد «${esc(s)}»</span></div>`:""}<b>${1+o.b.reduce((n,b)=>n+b.length-2,0)}</b> نتيجة · ${ms} ثانية</div>${cs.length>1?`<div class="pills" style="margin-top:0"><button class="pl on" data-f="">الكل</button>${cs.map(c=>`<button class="pl" data-f="${c}">${CC[c][2]} ${c}</button>`).join("")}</div>`:""}
-<div id="rl"></div><div class="nc"><div class="nh"><b>🕸 شبكة المعرفة</b><span id="nt">${esc(t)}</span><button data-s="net" aria-label="تكبير">⤢</button></div><div class="nb" id="slot"></div><div class="nf">اضغط أي عقدة لترى ارتباطاتها، أو اختر رابطاً من النتائج أعلاه</div></div><div id="rl2"></div><div id="mb"></div><div class="sec"><h2>مواضيع مشابهة</h2></div><div class="ch">${ch(related(t),"g")}</div>`;more();$("#q").value=s||t;nav("res");web(s||t)}
-function slink(t,b){if(ent!==t){ent=t;buildNet()}const n=gn(b);if(n)pick(n);const sl=$("#slot");if(sl)sl.scrollIntoView({behavior:"smooth",block:"center"})}
-function run(s){s=(s||"").trim();if(!s)return;park();let m=srch(s),dy=null;if(!m.length){const f=fz(s);if(f){dy=f.t;m=[f,...srch(f.t).filter(x=>x!==f)]}}
-if(!m.length){$("#res").innerHTML=`<div class="mut"><div style="font-size:17px;color:var(--tx)">ما فيش مقال جاهز لـ «${esc(s)}»</div><p>تأكد من الاسم أو جرّب كلمة أبسط، أو اختر من هنا:</p><div class="ch" style="justify-content:center">${ch(DB.slice(0,8).map(o=>o.t),"g")}</div></div>`;nav("res");$("#q").value=s;web(s);return}go(m[0].t,s,m,dy)}
-const link=(c,ic,path,title,text,attr)=>`<div class="gr" style="${sty(c)}"><div class="gu"><i>${ic}</i><div><b>Knowledge Hub</b><span>knowledge-hub › ${esc(path)}</span></div></div><a class="gt" href="#" ${attr}>${esc(title)}</a><p class="gs">${esc(text)}</p></div>`;
-function more(){const o=G(ent),w=norm(q).split(/\s+/).filter(x=>x.length>1),sc=l=>w.filter(x=>norm(l[0]+" "+l[1]).includes(x)).length;
-const sub=o.b.flatMap(b=>b.slice(2).map(l=>[l,b])).sort((a,b)=>sc(b[0])-sc(a[0])).map(([l,b])=>link(o.c,o.ic,o.en+" › "+b[0],l[0]+" — "+o.t,l[1]+"، ضمن «"+b[1]+"» في "+o.t+".",`data-t="${esc(o.t)}"`));
-const sv=ls("ks").includes(o.t);
-$("#rl").innerHTML=gr(o,esc(o.x))+`<button class="btn" data-sv="${esc(o.t)}">${sv?"★ محفوظ":"☆ حفظ"}</button>`+sub.slice(0,2).join("");
-$("#rl2").innerHTML=sub.slice(2).join("");$("#mb").innerHTML=""}
-function art(n){const o=G(n);if(!o)return;ent=n;const sv=ls("ks").includes(n);
-$("#art").innerHTML=`<div class="art"><div class="tile" style="${sty(o.c)};width:60px;height:60px;font-size:30px;border-radius:18px;margin-top:8px">${o.ic}</div><h1>${esc(o.t)}</h1><div class="meta">${o.c} · ${esc(o.en)}</div><p>${esc(o.x)}</p><div class="acts" style="margin:8px 0 4px"><button class="btn p" data-s="net">عرض الشبكة</button><button class="btn" data-sv="${esc(n)}">${sv?"★ محفوظ":"☆ حفظ"}</button></div>${o.b.map(b=>`<h2>${esc(b[0])} <small>— ${esc(b[1])}</small></h2>${b.slice(2).map(l=>`<div class="lf"><b>${esc(l[0])}</b><span>${esc(l[1])}</span></div>`).join("")}`).join("")}<div class="sec"><h2>مواضيع مشابهة</h2></div><div class="ch">${ch(related(n),"g")}</div></div>`;nav("art");$("#q").value=n}
-/* ---------- Network ---------- */
-const cv=$("#c"),ctx=cv.getContext("2d");let CW,CH,N=[],L=[],sel=null,drag=null,st=null,SC=1,gen=0;
-function rs(){const d=devicePixelRatio||1;CW=cv.clientWidth;CH=cv.clientHeight;cv.width=CW*d;cv.height=CH*d;ctx.setTransform(d,0,0,d,0,0);SC=Math.max(.7,Math.min(1.3,Math.min(CW,CH*.65)/400))}
-const gn=l=>N.find(n=>n.l===l);
-function mk(l,col,r,tier,o){const a=Math.random()*6.28,q=10+Math.random()*30;return Object.assign({l,col,r:r*SC,tier,x:CW/2+Math.cos(a)*q,y:CH/2+Math.sin(a)*q,vx:0,vy:0},o)}
-function lk(a,b,l,rest,x){const A=gn(a),B=gn(b);if(A&&B&&A!==B&&!L.some(e=>(e.a==A&&e.b==B)||(e.a==B&&e.b==A)))L.push({a:A,b:B,l,rest:rest*SC,x,o:Math.random()})}
-const nb=n=>L.filter(e=>e.a===n||e.b===n).map(e=>({n:e.a===n?e.b:e.a,l:e.l}));
-function sheet(h){const s=$("#sheet");if(h){s.innerHTML=h;s.classList.add("on")}else s.classList.remove("on")}
-function pos(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-const hit=p=>[...N].reverse().find(n=>Math.hypot(n.x-p.x,n.y-p.y)<n.r+12);
-cv.onpointerdown=e=>{const p=pos(e),n=hit(p);st={p,n,m:0};if(n){drag=n;cv.setPointerCapture(e.pointerId)}};
-cv.onpointermove=e=>{if(!st)return;const p=pos(e);st.m=Math.max(st.m,Math.hypot(p.x-st.p.x,p.y-st.p.y));if(drag&&st.m>6&&!drag.fix){drag.x=p.x;drag.y=p.y;drag.vx=drag.vy=0}};
-cv.onpointerup=()=>{if(st&&st.m<7){if(st.n)pick(st.n);else{sel=null;sheet()}}drag=null;st=null};
-function tick(){const cx=CW/2,cy=CH*.46;for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.5,f=Math.min(3,2600*SC*SC/d2),d=Math.sqrt(d2);dx=dx/d*f;dy=dy/d*f;a.vx+=dx;a.vy+=dy;b.vx-=dx;b.vy-=dy}
-for(const e of L){let dx=e.b.x-e.a.x,dy=e.b.y-e.a.y,d=Math.hypot(dx,dy)||1,f=(d-e.rest)*(e.x?.004:.03);dx=dx/d*f;dy=dy/d*f;e.a.vx+=dx;e.a.vy+=dy;e.b.vx-=dx;e.b.vy-=dy}
-for(const n of N){if(n.fix){n.x=cx;n.y=cy;continue}if(n===drag&&st&&st.m>6)continue;n.vx+=(cx-n.x)*.0016;n.vy+=(cy-n.y)*.0016;n.vx*=.8;n.vy*=.8;n.x+=n.vx;n.y+=n.vy;const m=n.r+16;n.x=Math.max(m,Math.min(CW-m,n.x));n.y=Math.max(m,Math.min(CH-m-(sel?130:0),n.y))}}
-function buildNet(){if(!ent||!G(ent))return;const o=G(ent);N=[];L=[];sel=null;sheet();N.push(mk(ent,"#3b5bdb",30,0,{fix:1,d:o.d,ic:o.ic}));
-o.b.forEach((b,i)=>{const c=COL[(i+1)%COL.length];N.push(mk(b[0],c,17,1,{d:b[1]}));lk(ent,b[0],"",115);b.slice(2).forEach(l=>{N.push(mk(l[0],c,8,2,{d:l[1]}));lk(b[0],l[0],"",62)})});
-o.xl.forEach(x=>lk(x[0],x[1],x[2],135,1));$("#hud").textContent=`${o.t} · ${N.length} عقدة · ${L.length} رابط`;if($("#nt"))$("#nt").textContent=`${o.t} · ${N.length} عقدة`}
-function pick(n){sel=n;const nbs=nb(n).map(o=>`<button class="chip" style="border-color:${o.n.col}" data-nl="${esc(o.n.l)}">${esc(o.n.l)}</button>`).join("");
-sheet(`<button class="xx" data-x="1">✕</button><h3 style="color:${n.col}">${esc(n.l)}</h3><p>${esc(n.d||"")}</p><div class="ch" style="margin-bottom:12px">${nbs}</div><button class="btn p" data-t="${esc(ent)}">اقرأ المقال</button>`)}
-function draw(T){if((cur=="net"||cur=="res")&&CW&&cv.offsetParent){tick();ctx.clearRect(0,0,CW,CH);const hs=sel?new Set([sel,...nb(sel).map(o=>o.n)]):null;ctx.textAlign="center";
-for(const e of L){const on=!hs||e.a===sel||e.b===sel,hl=on&&hs;ctx.globalAlpha=on?1:.12;ctx.strokeStyle=hl?e.a.col:"#c3c9dd";ctx.lineWidth=hl?1.8:1;ctx.setLineDash(e.x?[4,5]:[]);ctx.beginPath();ctx.moveTo(e.a.x,e.a.y);ctx.lineTo(e.b.x,e.b.y);ctx.stroke();ctx.setLineDash([]);
-if(hl){const k=(T*.0004+e.o)%1;ctx.fillStyle=e.a.col;ctx.beginPath();ctx.arc(e.a.x+(e.b.x-e.a.x)*k,e.a.y+(e.b.y-e.a.y)*k,2.4,0,7);ctx.fill();if(e.l){ctx.font="10px system-ui";const mx=(e.a.x+e.b.x)/2,my=(e.a.y+e.b.y)/2,w=ctx.measureText(e.l).width+12;ctx.fillStyle="#fff";ctx.fillRect(mx-w/2,my-9,w,18);ctx.fillStyle="#6b7280";ctx.fillText(e.l,mx,my+3.5)}}}
-for(const n of N){ctx.globalAlpha=!hs||hs.has(n)?1:.15;const r=n.r+(n.tier?0:Math.sin(T*.003)*1.2);
-if(!n.tier){ctx.globalAlpha*=.14;ctx.fillStyle=n.col;ctx.beginPath();ctx.arc(n.x,n.y,r+9,0,7);ctx.fill();ctx.globalAlpha=!hs||hs.has(n)?1:.15}
-ctx.fillStyle=n.tier==1?"#fff":n.col;ctx.strokeStyle=n.col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(n.x,n.y,r,0,7);ctx.fill();if(n.tier==1)ctx.stroke();
-if(n.ic){ctx.font=r*1.05+"px system-ui";ctx.textBaseline="middle";ctx.fillStyle="#fff";ctx.fillText(n.ic,n.x,n.y+1);ctx.textBaseline="alphabetic"}
-if(n===sel){ctx.strokeStyle="#1f2440";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(n.x,n.y,r+5,0,7);ctx.stroke()}
-const lb=n.l.length>16?n.l.slice(0,15)+"…":n.l;ctx.font=(n.tier<2?"600 ":"400 ")+(n.tier?11.5:13.5)+"px system-ui";ctx.lineWidth=4;ctx.strokeStyle="#f1f3fb";ctx.strokeText(lb,n.x,n.y+r+14);ctx.fillStyle=n.tier==2?"#66708f":"#1f2440";ctx.fillText(lb,n.x,n.y+r+14)}ctx.globalAlpha=1}requestAnimationFrame(draw)}
-attach($("#q"));
-$("#tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;stk=[];const v=b.dataset.v;v=="home"?home():v=="explore"?explore():v=="saved"?saved():show("net")};
-$("#seg").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.s)};
-document.addEventListener("click",e=>{const x=e.target.closest("[data-sl],[data-g],[data-c],[data-s],[data-f],[data-q],[data-t],[data-sv],[data-nl],[data-x],[data-bk],[data-del],[data-menu],#mo,#clr");if(!e.target.closest("#dr,#mn"))$("#dr").hidden=true;
-if(!x){if(!e.target.closest(".ac"))document.querySelectorAll(".ac").forEach(b=>b.style.display="none");return}
-const d=x.dataset;if(x.tagName=="A"&&x.dataset.web===undefined)e.preventDefault();
-if(d.menu){menu();return}$("#dr").hidden=true;
-if(d.del!=null){ss("kh",ls("kh").filter(y=>y!=d.del));cur=="saved"?saved():home();return}if(x.id=="mo")more();else if(x.id=="clr"){ss("kh",[]);d.home?home():saved()}else if(d.bk!=null)back();else if(d.x!=null){sel=null;sheet()}else if(d.f!=null){flt=d.f;off=0;$("#rl").innerHTML="";$("#rl2").innerHTML="";more();document.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f==flt))}
-else if(d.sl){const p=d.sl.split("|");slink(p[0],p[1])}else if(d.g)go(d.g);else if(d.c)cat(d.c);else if(d.s)show(d.s);else if(d.q!=null)run(d.q);else if(d.t)art(d.t);
-else if(d.sv){let s=ls("ks");s=s.includes(d.sv)?s.filter(y=>y!=d.sv):[d.sv,...s];ss("ks",s);x.textContent=s.includes(d.sv)?"★ محفوظ":"☆ حفظ"}else if(d.nl){const n=gn(d.nl);if(n)pick(n)}});
-addEventListener("resize",()=>{if(cur=="net")rs()});
-home();requestAnimationFrame(draw);
-
-</script>
-</body>
-</html>
+function search(s,t="all"){s=s.trim();if(!s)return;q=s;tab=t;$("#q").value=s;$("#ac").hidden=true;$("#q").blur();clearTimeout(timer);typed++;document.body.className="has";store("hist",[s,...load("hist").filter(x=>x!=s)].slice(0,8));show();scrollTo(0,0)}
+function home(){run++;document.body.className="";$("#q").value="";$("#tabs").hidden=true;items=[];
+ const h=load("hist"),s=load("saved");
+ $("#out").innerHTML=`<div class="row home">${["ليبيا","The Witcher","Red Dead Redemption","الفضاء","Batman"].map(x=>`<button data-go="${x}">${x}</button>`).join("")}</div>`
+ +(h.length?`<h3>السجل</h3><div class="row home">${h.map((x,i)=>`<span><button data-h="${i}">${esc(x)}</button><button data-del="${i}" aria-label="حذف">✕</button></span>`).join("")}<button data-clear>مسح الكل</button></div>`:"")
+ +(s.length?`<h3>المحفوظات</h3>${s.map(card).join("")}`:"")}
+let timer,typed=0;
+$("#q").oninput=()=>{clearTimeout(timer);const v=$("#q").value.trim(),n=++typed;if(!v)return $("#ac").hidden=true;
+ timer=setTimeout(async()=>{try{const d=await get(`https://${lang(v)}.wikipedia.org/w/api.php?action=opensearch&origin=*&limit=6&search=${encodeURIComponent(v)}`);if(n!=typed)return;$("#ac").innerHTML=d[1].map(x=>`<div data-go="${esc(x)}">🔍 ${esc(x)}</div>`).join("");$("#ac").hidden=!d[1].length}catch(e){}},250)};
+$("#f").onsubmit=e=>{e.preventDefault();search($("#q").value)};
+$("#logo").onclick=home;
+document.onclick=async e=>{
+ const x=e.target.closest("[data-go],[data-tab],[data-save],[data-h],[data-del],[data-clear],#more");
+ if(!e.target.closest("#f"))$("#ac").hidden=true;
+ if(!x)return;const d=x.dataset;
+ if(d.go!=null)search(d.go);
+ else if(d.tab){tab=d.tab;show()}
+ else if(d.h!=null)search(load("hist")[d.h]);
+ else if(d.del!=null){const h=load("hist");h.splice(d.del,1);store("hist",h);home()}
+ else if(d.clear!=null){store("hist",[]);home()}
+ else if(d.save!=null){const r=items[d.save],s=load("saved"),has=s.some(y=>y.url==r.url);store("saved",has?s.filter(y=>y.url!=r.url):[r,...s]);x.textContent=has?"☆ حفظ":"★ محفوظ"}
+ else{const off=+d.off,id=run;x.textContent="…";try{const w=await wiki(q,10,off);if(id!=run)return;x.parentNode.insertAdjacentHTML("beforebegin",w.map(p=>card(fromWiki(p))).join(""));d.off=off+10;x.textContent=w.length?"المزيد من النتائج":"انتهت النتائج"}catch(e){x.textContent="حاول مرة ثانية"}}
+};
+home();
+</script></body></html>
