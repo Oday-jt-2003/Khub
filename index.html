@@ -35,12 +35,23 @@ h3{margin:18px 2px 8px;font-size:15px}.mu{color:var(--mu);text-align:center;padd
 #sheet h3{margin:0}#sheet p{margin:4px 0;color:var(--mu);font-size:13px}#sx{float:left;border:0}#sheet .p{background:var(--ac);color:#fff;border-color:var(--ac)}
 body:not(.has) h1{margin-top:24vh;margin-bottom:24px}body:not(.has) #tag,body:not(.has) #bk,body:not(.has) #hm,body:not(.has) #lucky{display:none}
 body:not(.has) #top{justify-content:center;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:0;gap:18px}body:not(.has) #top .sp{display:none}
+/* nerd + side rail */
+body{font-family:system-ui,sans-serif;background:var(--bg) linear-gradient(var(--bd) 1px,transparent 1px) 0 0/100% 28px}
+button,.btn,#tag,.site,.mu,h3,h1{font-family:ui-monospace,Menlo,monospace}
+h1::before{content:"> ";color:#06a77d}h1::after{content:"_";color:#06a77d}h3::before{content:"// ";color:#06a77d}
+.card{border-radius:8px;border-inline-start:3px solid var(--ac)}form{border-radius:8px}button,.btn{border-radius:7px}
+#wins{display:flex;gap:4px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none}#wins>*{flex:none}
+#wins span{display:flex;background:var(--sf);border:1px solid var(--bd);border-radius:8px}#wins span button{border:0;background:none;max-width:130px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#wins span.on{border-color:var(--ac);border-bottom-width:3px}
+#tabs{position:fixed;right:0;top:50%;translate:0 -50%;flex-direction:column;gap:2px;width:58px;max-height:80vh;overflow-y:auto;margin:0;padding:4px;background:var(--sf);border:1px solid var(--bd);border-radius:10px 0 0 10px;z-index:15}
+#tabs button{display:flex;flex-direction:column;align-items:center;border:0;border-radius:7px;padding:6px 0;font-size:10px}#tabs i{font:700 17px ui-monospace,monospace;font-style:normal}#tabs .on{background:var(--ac);color:#fff}
+.has main{padding-right:66px}
+body:not(.has) #top{position:static;justify-content:flex-start;gap:6px}
 </style></head><body><main>
 <div id="top"><button id="bk" aria-label="رجوع">› رجوع</button><button id="hm" aria-label="الرئيسية">🏠</button><button id="sv" aria-label="المحفوظات">★</button><button id="pv" aria-label="تصفح خاص">🛡</button><button id="th" aria-label="الوضع الليلي">🌓</button><button id="hb" aria-label="السجل">🕘</button><button id="me" aria-label="حسابي">👤</button><span class="sp"></span><button id="lucky">🎲 فاجئني</button></div>
 
 <h1 id="logo">Knowledge <b>Hub</b></h1>
 <div id="tag">ابحث · استكشف · اربط</div>
-<form id="f"><input id="q" placeholder="ابحث في أي شيء…" autocomplete="off" maxlength="100"><button type="button" id="mic" aria-label="بحث بالصوت">🎙</button><button type="button" id="cam" aria-label="بحث بالكاميرا">📷</button><input type="file" id="pic" accept="image/*" hidden><button type="submit">بحث</button><div id="ac" hidden></div></form>
+<div id="wins"></div><form id="f"><input id="q" placeholder="ابحث في أي شيء…" autocomplete="off" maxlength="100"><button type="button" id="mic" aria-label="بحث بالصوت">🎙</button><button type="button" id="cam" aria-label="بحث بالكاميرا">📷</button><input type="file" id="pic" accept="image/*" hidden><button type="submit">بحث</button><div id="ac" hidden></div></form>
 <div class="row" id="tabs" hidden></div><div id="out"></div>
 </main>
 <script>
@@ -48,7 +59,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
 const store=(k,v)=>{const before=load(k);try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(Array.isArray(v))sync(k,before,v)};
-const TABS={all:"الكل",img:"صور",vid:"مقاطع",net:"🕸 الشبكة",news:"أخبار تقنية",code:"</> كود",map:"خرائط",books:"كتب",tv:"مسلسلات"};
+const TABS={all:"<i>⌕</i>الكل",img:"<i>▣</i>صور",vid:"<i>▶</i>مقاطع",net:"<i>⌘</i>الشبكة",code:"<i>&lt;/&gt;</i>كود",news:"<i>≡</i>أخبار",map:"<i>◎</i>خرائط",books:"<i>▤</i>كتب",tv:"<i>▭</i>مسلسلات"};
 let q="",tab="all",run=0,items=[];
 const BAD=new Set("porn porno pornhub xvideos xnxx xhamster xxx sex sexy nude nudes naked hentai onlyfans erotic erotica nsfw boobs blowjob pussy سكس اباحي اباحيه اباحيات بورن عاريه عاريات نيك".split(" "));
 const blocked=t=>String(t||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").split(/[^a-z\u0621-\u064A]+/).some(w=>BAD.has(w)||BAD.has(w.replace(/^ال/,"")));
@@ -130,7 +141,14 @@ const view={
   requestAnimationFrame(draw)}
 };
 
-async function show(){
+const wins=[{q:"",tab:"all"}];let win=0;
+function bar_(){$("#wins").innerHTML=wins.map((w,i)=>`<span class="${i==win?"on":""}"><button data-win="${i}">${esc(w.q||"جديد")}</button>${wins.length>1?`<button data-close="${i}" aria-label="إغلاق">×</button>`:""}</span>`).join("")+'<button data-new aria-label="تبويب جديد">+</button>'}
+const openWin=()=>{const w=wins[win];w.q?search(w.q,w.tab):home()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-win],[data-close],[data-new]");if(!b)return;const d=b.dataset;
+ if(d.new!=null){if(wins.length<8){wins.push({q:"",tab:"all"});win=wins.length-1;home();bar_();$("#q").focus()}}
+ else if(d.win!=null){win=+d.win;openWin();bar_()}
+ else{const i=+d.close;wins.splice(i,1);if(win>i||win>=wins.length)win--;openWin();bar_()}});
+async function show(){wins[win]={q,tab};bar_();
  const id=++run,out=$("#out");items=[];
  $("#tabs").hidden=false;$("#tabs").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" class="${k==tab?"on":""}">${v}</button>`).join("");
  out.innerHTML='<div class="mu">جاري البحث…</div>';
@@ -231,6 +249,6 @@ function account(msg=""){go({p:"acct"});run++;items=[];document.body.classList.a
   try{const d=await call(path,"POST",{email,password});if(!d.access_token)return account("الحساب يحتاج تأكيد الإيميل");raw("session",d);await pull();account("أهلاً بيك ✓")}catch(e){account("خطأ: "+e.message)}};
  $("#in").onclick=()=>auth("/auth/v1/token?grant_type=password");$("#up").onclick=()=>auth("/auth/v1/signup")}
 $("#me").onclick=()=>account();
-home();
+home();bar_();
 if(session())pull().catch(e=>{syncError=e.message});
 </script></body></html>
