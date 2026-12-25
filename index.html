@@ -1,47 +1,204 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f5ff"><title>محرك المعرفة | Knowledge Hub</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Knowledge Hub">
+<title>Knowledge Hub</title>
 <style>
-:root{--bg:#f7f5ff;--panel:#fff;--ink:#211b39;--muted:#77718b;--line:#e9e4f5;--purple:#7046e8;--pink:#e94391;--orange:#ff784e;--teal:#119b91;--blue:#3978e8;--shadow:0 12px 34px #35206412}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0,#ff784e18,transparent 30%),radial-gradient(circle at 95% 8%,#7046e81c,transparent 30%),var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}.wrap{max-width:1120px;margin:auto;padding:22px 18px 45px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;direction:ltr}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--orange),var(--pink),var(--purple));display:grid;place-items:center;color:white;font-size:20px}.tag{color:var(--muted);font-size:12px}.hero{text-align:center;padding:38px 0 20px}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.25;margin:0 0 9px;background:linear-gradient(90deg,var(--orange),var(--pink),var(--purple));color:transparent;background-clip:text}.hero p{color:var(--muted);margin:0 auto 22px;max-width:620px}.search{display:flex;gap:9px;max-width:760px;margin:auto;background:white;padding:7px;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.search input{flex:1;min-width:0;border:0;outline:0;padding:10px 13px;font:inherit;font-size:16px;color:var(--ink);background:transparent}.btn{border:0;border-radius:13px;padding:10px 17px;font:inherit;font-weight:700;cursor:pointer;background:#f1edfc;color:var(--ink)}.btn.primary{color:#fff;background:linear-gradient(120deg,var(--orange),var(--purple))}.btn:disabled{opacity:.55;cursor:wait}.suggest{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px auto 0}.suggest button{border:1px solid var(--line);background:#ffffffc9;border-radius:99px;padding:7px 13px;color:#5e5579;cursor:pointer;font:inherit;font-size:13px}.status{text-align:center;color:var(--muted);min-height:28px;margin:12px 0}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:16px;align-items:start}.panel{background:#ffffffed;border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow);overflow:hidden}.panelhead{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panelhead h2{font-size:16px;margin:0}.panelhead small{color:var(--muted)}.results{padding:8px 16px;max-height:680px;overflow:auto}.result{padding:14px 2px;border-bottom:1px solid var(--line);cursor:pointer}.result:last-child{border-bottom:0}.result h3{margin:0;color:#5433b4;font-size:17px;line-height:1.4}.result p{margin:5px 0 0;color:#625d70;font-size:13px;line-height:1.7}.result .source{font-size:11px;color:#938ba5;margin-top:5px}.right{display:flex;flex-direction:column;gap:16px}.detail{padding:17px;min-height:190px}.detail h2{margin:0 0 5px;font-size:19px}.detail p{color:#625d70;white-space:pre-line;margin:8px 0 14px;font-size:14px}.detail .actions{display:flex;gap:8px;flex-wrap:wrap}.network{height:420px;position:relative;background-image:radial-gradient(#ddd5f2 1px,transparent 1px);background-size:22px 22px;touch-action:none}.network canvas{display:block;width:100%;height:100%;touch-action:none}.nettools{display:flex;gap:7px}.nettools button{padding:5px 9px;border-radius:9px;background:#f1edfc;cursor:pointer;border:0}.empty{padding:28px 14px;text-align:center;color:var(--muted)}.footer{text-align:center;color:#9992a9;font-size:12px;padding:24px 0 0}.hidden{display:none!important}.pill{display:inline-block;background:#f1edfc;color:#6246b5;border-radius:99px;padding:3px 9px;font-size:11px;margin-bottom:7px}@media(max-width:800px){.wrap{padding:14px 12px 30px}.hero{padding:28px 0 15px}.layout{grid-template-columns:1fr}.right{display:grid;grid-template-columns:1fr}.network{height:380px}.results{max-height:460px}.top .tag{display:none}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><div class="brand"><span class="logo">✦</span><span>KNOWLEDGE HUB</span></div><span class="tag">اكتشف كيف ترتبط الأفكار ببعضها</span></header>
-<section class="hero"><h1>كل موضوع يفتح لك عالماً من المعرفة</h1><p>ابحث في ويكيبيديا، اقرأ ملخصات حقيقية، واستكشف الموضوعات المرتبطة بها في شبكة تفاعلية.</p>
-<form class="search" id="searchForm"><input id="query" autocomplete="off" placeholder="اكتب موضوعاً للبحث… مثال: الذكاء الاصطناعي" aria-label="موضوع البحث"><button class="btn primary" id="searchBtn">ابحث الآن</button></form>
-<div class="suggest"><button data-query="إعادة التدوير">إعادة التدوير</button><button data-query="الذكاء الاصطناعي">الذكاء الاصطناعي</button><button data-query="الطاقة المتجددة">الطاقة المتجددة</button><button data-query="Sony PlayStation">Sony PlayStation</button></div></section>
-<div class="status" id="status" role="status">اكتب موضوعاً للبدء. يتطلب البحث اتصالاً بالإنترنت.</div>
-<section class="layout"><div class="panel"><div class="panelhead"><h2>نتائج البحث</h2><small id="resultCount">مصادر ويكيبيديا</small></div><div class="results" id="results"><div class="empty">ستظهر هنا نتائج البحث الفعلية.</div></div></div>
-<div class="right"><div class="panel"><div class="panelhead"><h2>شبكة المعرفة</h2><div class="nettools"><button id="zoomIn" title="تكبير">＋</button><button id="zoomOut" title="تصغير">－</button><button id="resetView" title="توسيط">⟳</button></div></div><div class="network"><canvas id="graph"></canvas></div><div class="panelhead"><small id="netStatus">ابحث ثم اختر نتيجة لبناء الشبكة</small></div></div>
-<div class="panel"><div class="panelhead"><h2>عن الموضوع</h2><small id="detailSource">—</small></div><div class="detail" id="detail"><div class="empty">اضغط على نتيجة لعرض ملخصها وروابطها.</div></div></div></div></section>
-<div class="footer">المعلومات والنتائج تُجلب مباشرة من ويكيبيديا · محرك تجريبي مستقل</div></div>
+:root{--ac:#7357ff;--g:#06a77d;--tx:#171a34;--mu:#6d7396;--bd:#e4e5f4;--bg:#f7f7ff;--sf:#fff;--mono:ui-monospace,Menlo,monospace}
+.dark{--tx:#eef0ff;--mu:#9aa0c6;--bd:#2e3356;--bg:#14172b;--sf:#1e2240;--g:#3ee6a8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(500px 300px at 100% 0,#7357ff26,transparent),radial-gradient(500px 300px at 0 20%,#ff4f9a1c,transparent),var(--bg);min-height:100vh;color:var(--tx);font:15px/1.6 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 90px}
+main{max-width:680px;margin:auto;padding:12px}
+#top{display:flex;gap:8px;direction:ltr}#top .sp{flex:1}
+h1{margin:9vh 0 6px;text-align:center;direction:ltr;font:800 33px var(--mono);letter-spacing:-1px;background:linear-gradient(90deg,#7357ff,#ff4f9a,#ff9a3d);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer}
+h1 b{color:var(--g)}h1::after{content:"▍";color:var(--g);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.has h1{margin:4px 0 10px;font-size:20px}
+#tag{text-align:center;font:12px var(--mono);color:var(--mu);margin-bottom:16px}.has #tag{display:none}
+form{position:relative;display:flex;gap:6px;border:2px solid transparent;border-radius:20px;padding:7px;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(90deg,#7357ff,#ff4f9a,#ff9a3d,#06a77d) border-box;box-shadow:0 10px 34px #7357ff2b}
+input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font-size:16px;padding-inline-start:8px}
+button,.btn{font:13px var(--mono),system-ui;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:12px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+button:active,.btn:active{transform:scale(.94)}
+form>button[type=submit]{background:linear-gradient(135deg,#7357ff,#ff4f9a);border:0;color:#fff;padding:8px 16px}
+#ac{position:absolute;top:112%;inset-inline:0;background:var(--sf);border-radius:16px;box-shadow:0 14px 34px #0004;overflow:hidden;z-index:20}#ac div{padding:11px 18px;border-bottom:1px solid var(--bd)}
+.row{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.row>*{flex:none}.home{flex-wrap:wrap;justify-content:center}
+#tabs{position:sticky;top:env(safe-area-inset-top);z-index:10;background:var(--bg)}#tabs .on{background:var(--ac);border-color:var(--ac);color:#fff}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.apps button{display:flex;flex-direction:column;align-items:center;padding:12px 2px;border-radius:18px}.apps i{font:normal 26px system-ui}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:14px 16px;margin-bottom:12px;overflow:hidden;animation:up .35s both}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.site{display:flex;align-items:center;gap:8px;font:11px var(--mono);color:var(--mu);direction:ltr;justify-content:flex-end;white-space:nowrap;overflow:hidden}
+.site span{overflow:hidden;text-overflow:ellipsis}.site i{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;color:#fff;font:700 13px system-ui;background:linear-gradient(135deg,#7357ff,#ff4f9a)}
+.card a.t{display:block;margin:6px 0 2px;color:var(--ac);font-size:18px;font-weight:700;text-decoration:none}.dark .card a.t{color:#a99bff}
+.card p{margin:4px 0 8px;opacity:.85}.th{float:left;width:88px;height:88px;object-fit:cover;border-radius:14px;margin-inline-start:12px}
+.acts{display:flex;gap:6px;clear:both}.acts button{font-size:12px;padding:4px 10px}
+.hero{padding:0}.hero img{width:100%;max-height:250px;object-fit:cover}.hero div{padding:4px 16px 16px}.hero h2{margin:8px 0 0}
+.big{text-align:center;font:800 34px var(--mono);border:2px solid var(--g)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid a img,video,iframe{width:100%;border:0;border-radius:16px;background:var(--bd);display:block}.grid a img{height:150px;object-fit:cover}iframe{height:280px}
+h3{margin:18px 2px 8px;font-size:15px}
+#cv{width:100%;height:68vh;background:var(--sf) radial-gradient(var(--bd) 1px,transparent 1px) 0 0/22px 22px;border:1px solid var(--bd);border-radius:20px;touch-action:none;display:block}
+.mu{color:var(--mu);text-align:center;padding:14px}
+#hb{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;background:var(--ac);color:#fff;border:0;box-shadow:0 8px 20px #0004}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* shield theme */
+:root{--ac:#6b3df5;--bg:#f6f4fc;--tx:#1c1b33;--bd:#e6e1f7}
+.dark{--tx:#f4f1ff;--bg:#15132a;--sf:#221f3d;--bd:#39345f}
+body{background:linear-gradient(160deg,#ff6b3524,transparent 30%),linear-gradient(200deg,#6b3df52e,transparent 45%),var(--bg)}
+h1{background:linear-gradient(90deg,#ff6b35,#e8368f,#6b3df5);-webkit-background-clip:text;background-clip:text}h1::after{content:""}
+form{border-radius:30px;background:linear-gradient(var(--sf),var(--sf)) padding-box,linear-gradient(90deg,#ff6b35,#e8368f,#6b3df5) border-box}
+form>button[type=submit],#hb,#tabs .on{background:linear-gradient(135deg,#ff6b35,#6b3df5);color:#fff;border:0}
+button,.btn{border-radius:20px}#cv{height:62vh}#info h3{margin:0}
+</style></head><body><main>
+<div id="top"><button id="bk" aria-label="رجوع">◀ رجوع</button><button id="hm" aria-label="الرئيسية">🏠</button><button id="sv" aria-label="المحفوظات">★</button><button id="pv" aria-label="تصفح خاص">🛡</button><button id="th" aria-label="الوضع الليلي">🌓</button><span class="sp"></span><button id="lucky">🎲 فاجئني</button></div>
+<button id="hb">🕘 السجل</button>
+<h1 id="logo"><b>&lt;</b>Knowledge Hub<b>/&gt;</b></h1>
+<div id="tag">🛡 بحث بدون إعلانات</div>
+<form id="f"><input id="q" placeholder="ابحث في أي شيء…" autocomplete="off" maxlength="100"><button type="button" id="mic" aria-label="بحث بالصوت">🎙</button><button type="button" id="cam" aria-label="بحث بالكاميرا">📷</button><input type="file" id="pic" accept="image/*" hidden><button type="submit">بحث</button><div id="ac" hidden></div></form>
+<div class="row" id="tabs" hidden></div><div id="out"></div>
+</main>
 <script>
-(()=>{'use strict';
-const $=s=>document.querySelector(s);const form=$('#searchForm'),input=$('#query'),btn=$('#searchBtn'),status=$('#status'),resultsBox=$('#results'),detail=$('#detail'),count=$('#resultCount'),netStatus=$('#netStatus'),canvas=$('#graph'),ctx=canvas.getContext('2d');
-const COLORS=['#ff784e','#7046e8','#e94391','#119b91','#3978e8','#d18b19'];let currentQuery='',active=null,nodes=[],edges=[],scale=1,offset={x:0,y:0},drag=null,pointer=null,requestNo=0,frame=0,canvasW=0,canvasH=0;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function setStatus(t){status.textContent=t}
-function endpoint(lang){return `https://${lang}.wikipedia.org/w/api.php`}
-async function wikiSearch(q,lang,limit=8){const u=new URL(endpoint(lang));Object.entries({action:'query',list:'search',srsearch:q,format:'json',origin:'*',srlimit:String(limit),utf8:'1'}).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();return (j.query?.search||[]).map(x=>({title:x.title,snippet:x.snippet.replace(/<[^>]*>/g,' ').replace(/&quot;/g,'"').replace(/&#039;/g,"'").replace(/&amp;/g,'&'),lang,url:`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g,'_'))}`}))}
-async function searchBoth(q,limit=8){const tasks=['ar','en'].map(l=>wikiSearch(q,l,limit).catch(()=>[]));const all=(await Promise.all(tasks)).flat();const seen=new Set();return all.filter(x=>{const k=x.title.toLocaleLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,limit)}
-async function wikiSummary(title,lang){const u=`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`;const r=await fetch(u,{headers:{'Accept':'application/json'}});if(!r.ok)throw Error('تعذر تحميل الملخص');const j=await r.json();return {extract:j.extract||'لا يتوفر ملخص لهذا الموضوع.',url:j.content_urls?.desktop?.page||`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`,description:j.description||''}}
-function addResult(item,i){const el=document.createElement('article');el.className='result';el.tabIndex=0;el.innerHTML=`<span class="pill">${item.lang==='ar'?'ويكيبيديا العربية':'Wikipedia English'}</span><h3>${esc(item.title)}</h3><p>${esc(item.snippet||'اضغط لقراءة ملخص الموضوع.')}</p><div class="source">${esc(item.lang)}.wikipedia.org · اضغط لعرض التفاصيل</div>`;el.addEventListener('click',()=>selectItem(item));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectItem(item)}});resultsBox.appendChild(el)}
-async function doSearch(q){q=q.trim();if(!q)return;const id=++requestNo;currentQuery=q;input.value=q;btn.disabled=true;setStatus('جارٍ البحث في ويكيبيديا العربية والإنجليزية…');resultsBox.innerHTML='';detail.innerHTML='<div class="empty">جارٍ تحميل المعلومات…</div>';count.textContent='جارٍ البحث';try{const items=await searchBoth(q,10);if(id!==requestNo)return;if(!items.length){resultsBox.innerHTML='<div class="empty">لم نعثر على نتائج. جرّب صياغة أخرى أو كلمة أقصر.</div>';count.textContent='0 نتيجة';setStatus('انتهى البحث دون نتائج.');return}count.textContent=`${items.length} نتائج`;setStatus(`تم العثور على ${items.length} نتائج من ويكيبيديا.`);items.forEach(addResult);await selectItem(items[0]);if(id===requestNo)buildSearchNetwork(items,items[0]);}catch(e){if(id===requestNo){setStatus('تعذر الاتصال بمصادر ويكيبيديا. تحقق من الإنترنت وحاول مجدداً.');resultsBox.innerHTML=`<div class="empty">${esc(e.message)}<br>قد يكون الاتصال محجوباً أو غير متاح.</div>`;count.textContent='تعذر البحث'}}finally{if(id===requestNo)btn.disabled=false}}
-async function selectItem(item){active=item;detail.innerHTML='<div class="empty">جارٍ تحميل ملخص الموضوع…</div>';$('#detailSource').textContent=item.lang==='ar'?'ويكيبيديا العربية':'Wikipedia English';try{const s=await wikiSummary(item.title,item.lang);if(active!==item)return;detail.innerHTML=`<h2>${esc(item.title)}</h2>${s.description?`<div class="pill">${esc(s.description)}</div>`:''}<p>${esc(s.extract)}</p><div class="actions"><button class="btn primary" id="expandNode">تفرّع الموضوع 🌿</button><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">فتح المقال ↗</a></div>`;$('#expandNode').addEventListener('click',()=>expand(item));buildRoot(item,s.extract)}catch(e){if(active!==item)return;detail.innerHTML=`<h2>${esc(item.title)}</h2><p>${esc(item.snippet)}</p><div class="actions"><button class="btn primary" id="expandNode">تفرّع الموضوع 🌿</button><a class="btn" href="${esc(item.url)}" target="_blank" rel="noopener">فتح المقال ↗</a></div>`;$('#expandNode').addEventListener('click',()=>expand(item));buildRoot(item,item.snippet)}}
-function buildRoot(item,desc){nodes=[{title:item.title,x:0,y:0,color:'#211b39',r:24,lang:item.lang,root:true,desc,item}];edges=[];scale=1;offset={x:0,y:0};netStatus.textContent='المركز: '+item.title+' · اضغط تفرّع الموضوع لإضافة فروع';draw()}
-function buildSearchNetwork(items,main){const center={title:main.title,x:0,y:0,color:'#211b39',r:25,lang:main.lang,root:true,desc:main.snippet,item:main};nodes=[center];edges=[];const others=items.filter(x=>x.title.toLocaleLowerCase()!==main.title.toLocaleLowerCase()).slice(0,9);const radius=145;others.forEach((item,i)=>{const angle=-Math.PI/2+(Math.PI*2*i/Math.max(1,others.length));const n={title:item.title,x:Math.cos(angle)*radius,y:Math.sin(angle)*radius,color:COLORS[(i+1)%COLORS.length],r:16,lang:item.lang,desc:item.snippet,item};nodes.push(n);edges.push({a:center,b:n})});activeNode=center;scale=1;offset={x:0,y:0};netStatus.textContent=`شبكة تلقائية: ${nodes.length} موضوعات متصلة. اضغط على أي دائرة لعرضها أو اسحبها لتحريكها.`;draw()}
-async function expand(item){const root=nodes.find(n=>n.title===item.title);if(!root)return;if(root.loading)return;root.loading=true;netStatus.textContent='جارٍ جلب الموضوعات المرتبطة بـ '+item.title+'…';try{const related=await searchBoth(item.title,8);const fresh=related.filter(r=>r.title.toLocaleLowerCase()!==item.title.toLocaleLowerCase()&&!nodes.some(n=>n.title.toLocaleLowerCase()===r.title.toLocaleLowerCase())).slice(0,7);if(!fresh.length){netStatus.textContent='لم تظهر فروع جديدة لهذا الموضوع.';return}const baseAngle=nodes.length===1?-Math.PI/2:(Math.random()*Math.PI*2);fresh.forEach((r,i)=>{const a=baseAngle+(i-(fresh.length-1)/2)*.55;const d=125+Math.min(nodes.length,8)*9;const n={title:r.title,x:root.x+Math.cos(a)*d,y:root.y+Math.sin(a)*d,color:COLORS[nodes.length%COLORS.length],r:14,lang:r.lang,desc:r.snippet,item:r};nodes.push(n);edges.push({a:root,b:n})});netStatus.textContent=`أُضيف ${fresh.length} موضوعات مرتبطة. اضغط على أي عقدة ثم تفرّع الموضوع.`;draw()}catch(e){netStatus.textContent='تعذر تحميل الفروع. حاول مرة أخرى.'}finally{root.loading=false}}
-function resize(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvasW=rect.width;canvasH=rect.height;canvas.width=Math.max(1,Math.round(rect.width*dpr));canvas.height=Math.max(1,Math.round(rect.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
-function screen(n){return {x:canvasW/2+offset.x+n.x*scale,y:canvasH/2+offset.y+n.y*scale}}
-function draw(){if(!ctx)return;ctx.clearRect(0,0,canvasW,canvasH);if(!nodes.length){ctx.fillStyle='#938ba5';ctx.font='14px system-ui';ctx.textAlign='center';ctx.fillText('ابدأ بالبحث لبناء شبكة المعرفة',canvasW/2,canvasH/2);return}ctx.lineWidth=1.8;edges.forEach(e=>{const a=screen(e.a),b=screen(e.b);ctx.strokeStyle=e.b.color;ctx.globalAlpha=.75;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-16,b.x,b.y);ctx.stroke()});ctx.globalAlpha=1;nodes.forEach(n=>{const p=screen(n),r=n.r*scale;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fillStyle=n.color;ctx.fill();ctx.lineWidth= n===activeNode?4:2;ctx.strokeStyle='#fff';ctx.stroke();ctx.font=`${n.root?'bold ':''}${Math.max(10,Math.min(13,12*scale))}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';const label=n.title.length>20?n.title.slice(0,19)+'…':n.title;ctx.fillText(label,p.x,p.y+r+13);});ctx.globalAlpha=1}
-let activeNode=null;function nodeAt(p){for(let i=nodes.length-1;i>=0;i--){const s=screen(nodes[i]);if(Math.hypot(p.x-s.x,p.y-s.y)<Math.max(18,nodes[i].r*scale+8))return nodes[i]}return null}
-async function showNode(n){activeNode=n;draw();$('#detailSource').textContent=n.lang==='ar'?'ويكيبيديا العربية':'Wikipedia English';detail.innerHTML='<div class="empty">جارٍ تحميل ملخص الموضوع…</div>';try{const s=await wikiSummary(n.title,n.lang||'ar');if(activeNode!==n)return;detail.innerHTML=`<h2>${esc(n.title)}</h2>${s.description?`<div class="pill">${esc(s.description)}</div>`:''}<p>${esc(s.extract)}</p><div class="actions"><button class="btn primary" id="expandNode">تفرّع الموضوع 🌿</button><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">فتح المقال ↗</a></div>`;$('#expandNode').addEventListener('click',()=>expand(n.item||{title:n.title,lang:n.lang||'ar',snippet:n.desc||''}))}catch(e){if(activeNode!==n)return;detail.innerHTML=`<h2>${esc(n.title)}</h2><p>${esc(n.desc||'لا يتوفر ملخص حالياً.')}</p><button class="btn primary" id="expandNode">تفرّع الموضوع 🌿</button>`;$('#expandNode').addEventListener('click',()=>expand(n.item||{title:n.title,lang:n.lang||'ar',snippet:n.desc||''}))}}
-function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-canvas.addEventListener('pointerdown',e=>{const p=point(e),n=nodeAt(p);pointer={start:p,last:p,moved:0,node:n};drag=n||'pan';canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!pointer)return;const p=point(e),dx=p.x-pointer.last.x,dy=p.y-pointer.last.y;pointer.moved+=Math.abs(dx)+Math.abs(dy);if(drag==='pan'){offset.x+=dx;offset.y+=dy}else if(drag){drag.x+=dx/scale;drag.y+=dy/scale}pointer.last=p;draw()});
-canvas.addEventListener('pointerup',e=>{if(pointer&&pointer.moved<8&&pointer.node){const n=pointer.node;activeNode=n;draw();showNode(n)}pointer=null;drag=null});canvas.addEventListener('pointercancel',()=>{pointer=null;drag=null});
-function zoom(f){scale=Math.max(.45,Math.min(2.6,scale*f));draw()}$('#zoomIn').onclick=()=>zoom(1.2);$('#zoomOut').onclick=()=>zoom(.83);$('#resetView').onclick=()=>{scale=1;offset={x:0,y:0};draw()};
-form.addEventListener('submit',e=>{e.preventDefault();doSearch(input.value)});document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>doSearch(b.dataset.query)));window.addEventListener('resize',resize);if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas.parentElement);resize();
-})();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const TABS={all:"الكل",img:"صور",vid:"مقاطع",net:"🕸 الشبكة",news:"أخبار تقنية",code:"</> كود",map:"خرائط",books:"كتب",tv:"مسلسلات"};
+let q="",tab="all",run=0,items=[];
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+const lang=s=>/[\u0600-\u06FF]/.test(s)?"ar":"en";
+const api=(host,o)=>get(`https://${host}/w/api.php?`+new URLSearchParams({action:"query",format:"json",origin:"*",...o}));
+const pages=d=>Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index);
+const wiki=async(s,n=10,off=0)=>pages(await api(lang(s)+".wikipedia.org",{generator:"search",gsrsearch:s,gsrlimit:n,gsroffset:off,prop:"pageimages|extracts|info",exintro:1,explaintext:1,exsentences:3,exlimit:n,piprop:"thumbnail",pithumbsize:600,pilimit:n,inprop:"url"}));
+// الصور والمقاطع أغنى بالإنجليزي، فنترجم العنوان العربي
+async function english(s){if(lang(s)=="en")return s;try{const p=pages(await api("ar.wikipedia.org",{generator:"search",gsrsearch:s,gsrlimit:1,prop:"langlinks",lllang:"en"}))[0];return p.langlinks[0]["*"]}catch(e){return s}}
+const media=async(s,type,n)=>pages(await api("commons.wikimedia.org",{generator:"search",gsrnamespace:6,gsrlimit:n,gsrsearch:`${await english(s)} filetype:${type}`,prop:"videoinfo",viprop:"url|derivatives",viurlwidth:400})).filter(p=>p.videoinfo);
+
+const host=u=>{try{return new URL(u).hostname.replace("www.","")}catch(e){return ""}};
+const card=r=>{const i=items.push(r)-1,h=host(r.url);return `<div class="card"><div class="site"><span>${esc(h)}</span><i>${esc(h[0]?.toUpperCase())}</i></div>${r.img?`<img class="th" src="${esc(r.img)}" alt="" loading="lazy">`:""}<a class="t" dir="auto" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><p dir="auto">${esc(r.text)}</p><div class="acts"><button data-save="${i}">${load("saved").some(x=>x.url==r.url)?"★ محفوظ":"☆ حفظ"}</button><button data-share="${i}">↗ مشاركة</button></div></div>`};
+// إجابات فورية: حاسبة وطقس
+async function instant(s){
+ if(/^[\d\s+\-*/().%]+$/.test(s)&&/\d\s*[+\-*/%]/.test(s)){try{return `<div class="card big" dir="ltr">${esc(s)} = ${esc(Function("return("+s+")")())}</div>`}catch(e){return ""}}
+ const m=s.match(/^(?:طقس|الطقس في|weather)\s+(.+)/i);if(!m)return "";
+ try{const p=(await get(`https://geocoding-api.open-meteo.com/v1/search?count=1&language=ar&name=${encodeURIComponent(m[1])}`)).results[0],w=(await get(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,wind_speed_10m`)).current;
+ return `<div class="card big">🌤 ${esc(p.name)} ${Math.round(w.temperature_2m)}°<p>الرياح ${Math.round(w.wind_speed_10m)} كم/س · Open-Meteo</p></div>`}catch(e){return ""}}
+const fromWiki=p=>({title:p.title,url:p.fullurl,text:p.extract,img:p.thumbnail?.source});
+const images=l=>`<div class="grid">${l.map(p=>`<a href="${esc(p.videoinfo[0].descriptionurl)}" target="_blank" rel="noopener"><img loading="lazy" alt="${esc(p.title)}" src="${esc(p.videoinfo[0].thumburl)}"></a>`).join("")}</div>`;
+const videos=l=>l.map(p=>{const v=p.videoinfo[0];return `<div class="card"><video controls playsinline preload="none" poster="${esc(v.thumburl)}">${(v.derivatives||[{src:v.url}]).map(d=>`<source src="${esc(d.src)}" type="${esc(d.type)}">`).join("")}</video><p dir="auto">${esc(p.title.replace(/^File:|\.\w+$/g,""))}</p></div>`}).join("");
+const none='<div class="mu">ما فيش نتائج</div>';
+
+const view={
+ async all(add){
+  const t0=performance.now();
+  const [w,m,now]=await Promise.all([wiki(q).catch(()=>[]),media(q,"bitmap",4).catch(()=>[]),instant(q)]);
+  const web=`<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q)}">🌍 كل الويب في Google</a><a class="btn" target="_blank" rel="noopener" href="https://duckduckgo.com/?q=${encodeURIComponent(q)}">DuckDuckGo</a></div>`;
+  if(!w.length)return add(now+none+web);
+  const h=w[0];
+  add(`<div class="mu">${w.length} نتائج أولى في ${((performance.now()-t0)/1000).toFixed(2)} ثانية</div>${now}<div class="card hero">${h.thumbnail?`<img src="${esc(h.thumbnail.source)}" alt="">`:""}<div><h2 dir="auto">${esc(h.title)}</h2><p dir="auto">${esc(h.extract)}</p><a class="btn" href="${esc(h.fullurl)}" target="_blank" rel="noopener">اقرأ المقال كامل</a></div></div>`
+  +(m.length?`<h3>صور</h3>${images(m)}`:"")+web+`<h3>النتائج</h3>${w.map(p=>card(fromWiki(p))).join("")}<h3>عمليات بحث ذات صلة</h3><div class="row home">${w.slice(1,7).map(p=>`<button data-go="${esc(p.title)}">🔍 ${esc(p.title)}</button>`).join("")}</div><div class="mu"><button id="more" data-off="10">المزيد من النتائج</button></div>`)},
+ async news(add){const d=await get("https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=20&query="+encodeURIComponent(await english(q)));add(d.hits.map(n=>card({title:n.title,url:n.url||"https://news.ycombinator.com/item?id="+n.objectID,text:`▲ ${n.points} · ${n.created_at.slice(0,10)}`})).join("")||none)},
+ async code(add){const d=await get("https://api.github.com/search/repositories?per_page=15&q="+encodeURIComponent(await english(q)));add(d.items.map(g=>card({title:g.full_name,url:g.html_url,text:`${g.description||""} · ★ ${g.stargazers_count} · ${g.language||""}`,img:g.owner.avatar_url})).join("")||none)},
+ async map(add){const p=(await get("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q)))[0];if(!p)return add(none);const[y1,y2,x1,x2]=p.boundingbox;add(`<div class="card"><p dir="auto">📍 ${esc(p.display_name)}</p><iframe title="خريطة" src="https://www.openstreetmap.org/export/embed.html?bbox=${x1},${y1},${x2},${y2}&marker=${p.lat},${p.lon}"></iframe><div class="mu">© OpenStreetMap</div></div>`)},
+ async img(add){const l=await media(q,"bitmap",30);add(l.length?images(l):none)},
+ async vid(add){const l=await media(q,"video",10);add((videos(l)||none)+`<div class="mu"><a class="btn" target="_blank" rel="noopener" href="https://m.youtube.com/results?search_query=${encodeURIComponent(q)}">▶ ابحث في يوتيوب</a></div>`)},
+ async books(add){const d=await get("https://openlibrary.org/search.json?limit=15&q="+encodeURIComponent(q));add(d.docs.map(b=>card({title:b.title,url:"https://openlibrary.org"+b.key,text:[b.author_name?.[0],b.first_publish_year].filter(Boolean).join(" · "),img:b.cover_i&&`https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg`})).join("")||none)},
+ async tv(add){const d=await get("https://api.tvmaze.com/search/shows?q="+encodeURIComponent(await english(q)));add(d.map(({show:s})=>card({title:s.name,url:s.url,text:String(s.summary||"").replace(/<[^>]*>/g,"").slice(0,200),img:s.image?.medium})).join("")||none)},
+ async net(add,id){
+  const first=(await wiki(q,8)).map(p=>p.title).filter(t=>t!=q);if(id!=run)return;
+  if(!first.length)return add(none);
+  add(`<div class="mu">1) اضغط دائرة تعرف عليها · 2) «تفرّع» يطلع المرتبط بيها · اسحب باش تتحرك</div><canvas id="cv"></canvas><div class="row home"><button id="zi">➕ تكبير</button><button id="zo">➖ تصغير</button><button id="zr">⟳ توسيط</button></div><div class="card" id="info"><p>المركز هو بحثك، وكل لون فرع.</p></div>`);
+  const cv=$("#cv"),c=cv.getContext("2d"),W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
+  const COL=["#ff6b35","#7c4dff","#e8368f","#0a9d8f","#2f6fed","#d98c00"],nodes=[],edges=[];
+  let k=1,ox=0,oy=0,sel=null,time=0;
+  const node=(t,x,y,col,r,a)=>{if(nodes.some(n=>n.t==t))return;const n={t,x,y,col,r,a,ph:nodes.length};nodes.push(n);return n};
+  const root=node(q,0,0,"#1c1b33",24,0);root.open=true;
+  first.forEach((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/first.length,d=i%2?175:115,n=node(t,Math.cos(a)*d*.85,Math.sin(a)*d*1.25,COL[i%6],15,a);if(n)edges.push([root,n])});
+  const grow=async n=>{if(n.open)return;n.open=true;const l=(await wiki("morelike:"+n.t,5).catch(()=>[])).map(p=>p.title);if(id!=run)return;
+   const fresh=l.filter(t=>!nodes.some(m=>m.t==t));fresh.forEach((t,i)=>{const a=n.a+(i-(fresh.length-1)/2)*.55,m=node(t,n.x+Math.cos(a)*130,n.y+Math.sin(a)*150,n.col,10,a);if(m)edges.push([n,m])});
+   if(!fresh.length)$("#hint2")&&($("#hint2").textContent="ما فيش تفرعات جديدة")};
+  const info=async n=>{sel=n;const box=$("#info");box.innerHTML=`<h3 dir="auto">${esc(n.t)}</h3><p dir="auto" id="hint2">…</p><div class="row"><button id="ng">🌿 تفرّع</button><button id="ns">🔍 ابحث عنه</button></div>`;
+   $("#ng").onclick=()=>grow(n);$("#ns").onclick=()=>search(n.t);
+   const p=(await wiki(n.t,1).catch(()=>[]))[0];if(sel==n&&id==run)$("#hint2").textContent=p?.extract||"ما فيش ملخص"};
+  const pos=n=>[W/2+ox+(n.x+Math.sin(time+n.ph)*4)*k,H/2+oy+(n.y+Math.cos(time*.8+n.ph)*4)*k];
+  let drag=null,last=null,moved=0;
+  const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  cv.onpointerdown=e=>{last=at(e);moved=0;drag=nodes.find(n=>{const[x,y]=pos(n);return Math.hypot(x-last[0],y-last[1])<n.r*k+14})||"pan";cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag)return;const p=at(e),dx=p[0]-last[0],dy=p[1]-last[1];moved+=Math.abs(dx)+Math.abs(dy);last=p;if(drag=="pan"){ox+=dx;oy+=dy}else{drag.x+=dx/k;drag.y+=dy/k}};
+  cv.onpointerup=()=>{if(drag&&drag!="pan"&&moved<10)info(drag);drag=null};cv.onpointercancel=()=>drag=null;
+  const zoom=f=>{k=Math.max(.4,Math.min(2.2,k*f))};$("#zi").onclick=()=>zoom(1.25);$("#zo").onclick=()=>zoom(.8);$("#zr").onclick=()=>{k=1;ox=oy=0};
+  const tick=()=>{if(id!=run||!cv.isConnected)return;time+=.02;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+   for(const[a,b]of edges){const[x,y]=pos(a),[u,v]=pos(b);c.strokeStyle=b.col;c.globalAlpha=sel&&sel!=a&&sel!=b?.25:.8;c.lineWidth=a==root?3:1.8;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((x+u)/2+(v-y)*.12,(y+v)/2-(u-x)*.12,u,v);c.stroke()}
+   c.globalAlpha=1;c.textAlign="center";c.textBaseline="middle";
+   for(const n of nodes){const[x,y]=pos(n),r=n.r*k;c.fillStyle=n.col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.lineWidth=n==sel?5:2;c.strokeStyle=n==sel?"#ffb400":"#fff";c.stroke();
+    c.font="bold "+(n==root?14:12)+"px system-ui";const t=n.t.length>18?n.t.slice(0,17)+"…":n.t,w=c.measureText(t).width+14,ly=y+r+14;
+    c.fillStyle=css("--sf");c.strokeStyle=n.col;c.lineWidth=1.5;c.beginPath();c.rect(x-w/2,ly-10,w,20);c.fill();c.stroke();c.fillStyle=css("--tx");c.fillText(t,x,ly)}
+   requestAnimationFrame(tick)};
+  tick()}
+};
+
+async function show(){
+ const id=++run,out=$("#out");items=[];
+ $("#tabs").hidden=false;$("#tabs").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" class="${k==tab?"on":""}">${v}</button>`).join("");
+ out.innerHTML='<div class="mu">جاري البحث…</div>';
+ try{await view[tab](h=>{if(id==run)out.innerHTML=h},id)}catch(e){if(id==run)out.innerHTML='<div class="mu">تعذر الاتصال، جرب مرة ثانية</div>'}
+}
+function search(s,t="all"){s=s.trim();if(!s)return;q=s;tab=t;$("#q").value=s;$("#ac").hidden=true;$("#q").blur();clearTimeout(timer);typed++;document.body.classList.add("has");if(load("private")!==1)store("hist",[s,...load("hist").filter(x=>x!=s)].slice(0,30));go({s,t});show();scrollTo(0,0)}
+function history_(){go({p:"hist"});run++;document.body.classList.add("has");$("#tabs").hidden=true;items=[];const h=load("hist");
+ $("#out").innerHTML=`<h3>// سجل البحث</h3>`+(h.length?h.map((x,i)=>`<div class="card"><button data-h="${i}">↻ ${esc(x)}</button> <button data-del="${i}" data-hp>✕ حذف</button></div>`).join("")+`<div class="mu"><button data-clear data-hp>🗑 مسح السجل كله</button></div>`:'<div class="mu">السجل فاضي</div>');scrollTo(0,0)}
+$("#hb").onclick=history_;
+function home(){go({p:"home"});run++;document.body.classList.remove("has");$("#q").value="";$("#tabs").hidden=true;items=[];
+ const h=load("hist"),s=load("saved");
+ $("#out").innerHTML=`<div class="apps">${[["🖼","صور","img","ليبيا"],["🎬","مقاطع","vid","الفضاء"],["🕸","الشبكة","net","الذكاء الاصطناعي"],["💻","كود","code","search engine"],["📰","أخبار","news","AI"],["🗺","خرائط","map","طرابلس"],["📚","كتب","books","الأدب"],["📺","مسلسلات","tv","Dark"]].map(a=>`<button data-app="${a[2]}" data-s="${a[3]}"><i>${a[0]}</i>${a[1]}</button>`).join("")}</div><div class="mu"><button id="play" style="background:linear-gradient(135deg,#7357ff,#ff4f9a);color:#fff;border:0;font-size:16px;padding:12px 24px">🎯 لعبة: رحلة الشبكة</button></div><div class="mu">جرّب: «طقس طرابلس» أو «25*4+10»</div><div class="row home">${["ليبيا","The Witcher","Red Dead Redemption","الفضاء","Batman"].map(x=>`<button data-go="${x}">${x}</button>`).join("")}</div>`
+ +(h.length?`<h3>السجل</h3><div class="row home">${h.map((x,i)=>`<span><button data-h="${i}">${esc(x)}</button><button data-del="${i}" aria-label="حذف">✕</button></span>`).join("")}<button data-clear>مسح الكل</button></div>`:"")
+ +(s.length?`<h3>المحفوظات</h3>${s.map(card).join("")}`:"")}
+let timer,typed=0;
+$("#q").oninput=()=>{clearTimeout(timer);const v=$("#q").value.trim(),n=++typed;if(!v)return $("#ac").hidden=true;
+ timer=setTimeout(async()=>{try{const d=await get(`https://${lang(v)}.wikipedia.org/w/api.php?action=opensearch&origin=*&limit=6&search=${encodeURIComponent(v)}`);if(n!=typed)return;$("#ac").innerHTML=d[1].map(x=>`<div data-go="${esc(x)}">🔍 ${esc(x)}</div>`).join("");$("#ac").hidden=!d[1].length}catch(e){}},250)};
+$("#f").onsubmit=e=>{e.preventDefault();search($("#q").value)};
+$("#logo").onclick=home;
+document.onclick=async e=>{
+ const x=e.target.closest("[data-go],[data-tab],[data-save],[data-h],[data-del],[data-clear],[data-app],[data-share],#more");
+ if(!e.target.closest("#f"))$("#ac").hidden=true;
+ if(!x)return;const d=x.dataset;
+ if(d.app){const v=$("#q").value.trim();search(v||d.s,d.app)}
+ else if(d.share!=null){const r=items[d.share];try{navigator.share?await navigator.share({title:r.title,url:r.url}):(await navigator.clipboard.writeText(r.url),x.textContent="✓ انتسخ")}catch(e){}}
+ else if(d.go!=null)search(d.go);
+ else if(d.tab){tab=d.tab;show()}
+ else if(d.h!=null)search(load("hist")[d.h]);
+ else if(d.del!=null){const h=load("hist");h.splice(d.del,1);store("hist",h);d.hp!=null?history_():home()}
+ else if(d.clear!=null){store("hist",[]);d.hp!=null?history_():home()}
+ else if(d.save!=null){const r=items[d.save],s=load("saved"),has=s.some(y=>y.url==r.url);store("saved",has?s.filter(y=>y.url!=r.url):[r,...s]);x.textContent=has?"☆ حفظ":"★ محفوظ"}
+ else{const off=+d.off,id=run;x.textContent="…";try{const w=await wiki(q,10,off);if(id!=run)return;x.parentNode.insertAdjacentHTML("beforebegin",w.map(p=>card(fromWiki(p))).join(""));d.off=off+10;x.textContent=w.length?"المزيد من النتائج":"انتهت النتائج"}catch(e){x.textContent="حاول مرة ثانية"}}
+};
+const css=v=>getComputedStyle(document.body).getPropertyValue(v);
+if(load("dark")===1)document.body.classList.add("dark");
+$("#th").onclick=()=>store("dark",document.body.classList.toggle("dark")?1:0);
+$("#lucky").onclick=async()=>{try{const d=await api("ar.wikipedia.org",{list:"random",rnnamespace:0,rnlimit:1});search(d.query.random[0].title)}catch(e){}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$("#mic").onclick=()=>{$("#q").focus();$("#q").placeholder="اضغط 🎙 في لوحة المفاتيح وتكلم"};else $("#mic").onclick=()=>{const r=new SR();r.lang="ar-LY";r.onresult=e=>search(e.results[0][0].transcript);r.onend=r.onerror=()=>$("#mic").textContent="🎙";$("#mic").textContent="🔴";r.start()};
+let restoring=false,depth=0;
+function go(st){if(restoring)return;const o=history.state;if(o&&o.s==st.s&&o.t==st.t&&o.p==st.p)return;history.pushState({...st,d:++depth},"")}
+function saved(){go({p:"saved"});run++;items=[];document.body.classList.add("has");$("#tabs").hidden=true;const l=load("saved");
+ $("#out").innerHTML="<h3>★ المحفوظات</h3>"+(l.map(card).join("")+(l.length?'<div class="mu"><button id="wipe">🗑 حذف كل المحفوظات</button></div>':'<div class="mu">ما فيش محفوظات</div>'));
+ const w=$("#wipe");if(w)w.onclick=()=>{store("saved",[]);saved()};scrollTo(0,0)}
+onpopstate=e=>{const st=e.state||{p:"home"};depth=st.d||0;restoring=true;if(st.s)search(st.s,st.t);else if(st.p=="hist")history_();else if(st.p=="saved")saved();else home();restoring=false};
+$("#bk").onclick=()=>depth>1?history.back():home();$("#hm").onclick=home;$("#sv").onclick=saved;
+const shield=()=>{const on=load("private")===1;$("#pv").textContent=on?"🛡 خاص":"🛡";$("#pv").style.background=on?"var(--g)":""};
+$("#pv").onclick=()=>{store("private",load("private")===1?0:1);shield()};shield();
+// بحث بالكاميرا: قراءة النص من الصورة على الجهاز نفسه
+const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement("script");t.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";t.onload=ok;t.onerror=no;document.head.appendChild(t)});
+$("#cam").onclick=()=>$("#pic").click();
+$("#pic").onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=++run;$("#out").innerHTML='<div class="mu">📷 نقرأ في النص من الصورة… أول مرة تاخذ وقت</div>';
+ try{await lib();const r=await Tesseract.recognize(f,"ara+eng");if(id!=run)return;const t=r.data.text.replace(/\s+/g," ").trim().slice(0,80);if(t)search(t);else $("#out").innerHTML='<div class="mu">ما لقيتش نص واضح في الصورة</div>'}catch(x){if(id==run)$("#out").innerHTML='<div class="mu">ما قدرتش نقرا الصورة</div>'}e.target.value=""};
+// لعبة: من موضوع إلى موضوع عبر المواضيع المشابهة
+const near=async t=>(await wiki("morelike:"+t,6)).map(p=>p.title);
+async function game(){const id=++run;items=[];document.body.classList.add("has");$("#tabs").hidden=true;const out=$("#out");out.innerHTML='<div class="mu">🎲 نجهزو في الرحلة…</div>';
+ try{const seeds=["ليبيا","كرة القدم","المريخ","السينما","القهوة","الحاسوب","الديناصورات","البحر الأبيض المتوسط"],start=seeds[Math.floor(Math.random()*seeds.length)];
+ const path=[start];let goal=start;for(let i=0;i<3;i++){const l=(await near(goal)).filter(t=>!path.includes(t));if(!l.length)break;goal=l[Math.floor(Math.random()*l.length)];path.push(goal)}
+ if(id!=run)return;if(goal==start)throw 0;
+ let now=start,moves=0;const trail=[start];
+ const draw=async()=>{const won=now==goal,l=won?[]:await near(now);if(id!=run)return;
+  out.innerHTML=`<div class="card" style="text-align:center">🎯 وصّل إلى <h2>${esc(goal)}</h2>الخطوات: ${moves}</div><div class="card" style="text-align:center">${won?`<h2>🎉 وصلت في ${moves} خطوات!</h2><button id="again">العب مرة ثانية</button>`:`أنت في <h2>${esc(now)}</h2><div class="row home">${l.map((t,i)=>`<button data-step="${i}">${esc(t)}</button>`).join("")}</div>${trail.length>1?'<button id="undo">↩ خطوة للخلف</button>':""}`}</div><div class="mu">${trail.map(esc).join(" ← ")}</div>`;
+  out.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{now=l[b.dataset.step];trail.push(now);moves++;out.innerHTML='<div class="mu">…</div>';draw().catch(fail)});
+  const u=$("#undo");if(u)u.onclick=()=>{trail.pop();now=trail.at(-1);moves++;draw().catch(fail)};
+  const a=$("#again");if(a)a.onclick=game};
+ await draw()}catch(e){if(id==run)fail()}
+ function fail(){out.innerHTML='<div class="mu">تعذر تجهيز اللعبة <button id="again">جرب مرة ثانية</button></div>';$("#again").onclick=game}}
+document.addEventListener("click",e=>{if(e.target.closest("#play"))game()});
+home();
 </script></body></html>
