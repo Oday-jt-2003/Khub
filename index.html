@@ -99,34 +99,35 @@ const view={
  async books(add){const d=await get("https://openlibrary.org/search.json?limit=15&q="+encodeURIComponent(q));add(d.docs.map(b=>card({title:b.title,url:"https://openlibrary.org"+b.key,text:[b.author_name?.[0],b.first_publish_year].filter(Boolean).join(" · "),img:b.cover_i&&`https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg`})).join("")||none)},
  async tv(add){const d=await get("https://api.tvmaze.com/search/shows?q="+encodeURIComponent(await english(q)));add(d.map(({show:s})=>card({title:s.name,url:s.url,text:String(s.summary||"").replace(/<[^>]*>/g,"").slice(0,200),img:s.image?.medium})).join("")||none)},
  async net(add,id){
-  const first=(await wiki(q,8)).map(p=>p.title).filter(t=>t!=q);if(id!=run)return;
+  const first=(await wiki(q,9)).map(p=>p.title);if(id!=run)return;
   if(!first.length)return add(none);
-  add(`<div class="mu">1) اضغط دائرة تعرف عليها · 2) «تفرّع» يطلع المرتبط بيها · اسحب باش تتحرك</div><canvas id="cv"></canvas><div class="row home"><button id="zi">➕ تكبير</button><button id="zo">➖ تصغير</button><button id="zr">⟳ توسيط</button></div><div class="card" id="info"><p>المركز هو بحثك، وكل لون فرع.</p></div>`);
-  const cv=$("#cv"),c=cv.getContext("2d"),W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
-  const COL=["#ff6b35","#7c4dff","#e8368f","#0a9d8f","#2f6fed","#d98c00"],nodes=[],edges=[];
-  let k=1,ox=0,oy=0,sel=null,time=0;
-  const node=(t,x,y,col,r,a)=>{if(nodes.some(n=>n.t==t))return;const n={t,x,y,col,r,a,ph:nodes.length};nodes.push(n);return n};
-  const root=node(q,0,0,"#1c1b33",24,0);root.open=true;
-  first.forEach((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/first.length,d=i%2?175:115,n=node(t,Math.cos(a)*d*.85,Math.sin(a)*d*1.25,COL[i%6],15,a);if(n)edges.push([root,n])});
-  const grow=async n=>{if(n.open)return;n.open=true;const l=(await wiki("morelike:"+n.t,5).catch(()=>[])).map(p=>p.title);if(id!=run)return;
-   const fresh=l.filter(t=>!nodes.some(m=>m.t==t));fresh.forEach((t,i)=>{const a=n.a+(i-(fresh.length-1)/2)*.55,m=node(t,n.x+Math.cos(a)*130,n.y+Math.sin(a)*150,n.col,10,a);if(m)edges.push([n,m])});
-   if(!fresh.length)$("#hint2")&&($("#hint2").textContent="ما فيش تفرعات جديدة")};
-  const info=async n=>{sel=n;const box=$("#info");box.innerHTML=`<h3 dir="auto">${esc(n.t)}</h3><p dir="auto" id="hint2">…</p><div class="row"><button id="ng">🌿 تفرّع</button><button id="ns">🔍 ابحث عنه</button></div>`;
-   $("#ng").onclick=()=>grow(n);$("#ns").onclick=()=>search(n.t);
-   const p=(await wiki(n.t,1).catch(()=>[]))[0];if(sel==n&&id==run)$("#hint2").textContent=p?.extract||"ما فيش ملخص"};
-  const pos=n=>[W/2+ox+(n.x+Math.sin(time+n.ph)*4)*k,H/2+oy+(n.y+Math.cos(time*.8+n.ph)*4)*k];
-  let drag=null,last=null,moved=0;
+  add(`<canvas id="cv"></canvas><div class="mu" id="hint">اسحب العقد وحركها · اضغط عقدة تتفرع · اضغطها مرة ثانية تبحث عليها</div>`);
+  const cv=$("#cv"),c=cv.getContext("2d"),W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;
+  cv.width=W*dpr;cv.height=H*dpr;c.scale(dpr,dpr);
+  const COL=["#5c8dff","#ff9a4d","#d6337a","#0b8a62","#8b5cf6","#0c9fc0"],nodes=[],edges=[];
+  const node=(t,from,col,r)=>{let n=nodes.find(n=>n.t==t);if(!n){if(nodes.length>=90)return;n={t,r,col,x:(from?from.x:W/2)+Math.random()*60-30,y:(from?from.y:H/2)+Math.random()*60-30,vx:0,vy:0};nodes.push(n)}
+   if(from&&n!=from&&!edges.some(([a,b])=>a==from&&b==n))edges.push([from,n]);return n};
+  const root=node(q,null,"#6556e8",18);root.open=true;
+  const hubs=first.map((t,i)=>node(t,root,COL[i%6],11)).filter(n=>n&&n!=root);
+  const grow=async n=>{n.open=true;const l=await wiki("morelike:"+n.t,6).catch(()=>[]);if(id==run)l.forEach(p=>node(p.title,n,n.col,6))};
+  hubs.slice(0,7).forEach(grow);
+  let drag=null,moved=0,start;
   const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
-  cv.onpointerdown=e=>{last=at(e);moved=0;drag=nodes.find(n=>{const[x,y]=pos(n);return Math.hypot(x-last[0],y-last[1])<n.r*k+14})||"pan";cv.setPointerCapture(e.pointerId)};
-  cv.onpointermove=e=>{if(!drag)return;const p=at(e),dx=p[0]-last[0],dy=p[1]-last[1];moved+=Math.abs(dx)+Math.abs(dy);last=p;if(drag=="pan"){ox+=dx;oy+=dy}else{drag.x+=dx/k;drag.y+=dy/k}};
-  cv.onpointerup=()=>{if(drag&&drag!="pan"&&moved<10)info(drag);drag=null};cv.onpointercancel=()=>drag=null;
-  const zoom=f=>{k=Math.max(.4,Math.min(2.2,k*f))};$("#zi").onclick=()=>zoom(1.25);$("#zo").onclick=()=>zoom(.8);$("#zr").onclick=()=>{k=1;ox=oy=0};
-  const tick=()=>{if(id!=run||!cv.isConnected)return;time+=.02;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
-   for(const[a,b]of edges){const[x,y]=pos(a),[u,v]=pos(b);c.strokeStyle=b.col;c.globalAlpha=sel&&sel!=a&&sel!=b?.25:.8;c.lineWidth=a==root?3:1.8;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((x+u)/2+(v-y)*.12,(y+v)/2-(u-x)*.12,u,v);c.stroke()}
-   c.globalAlpha=1;c.textAlign="center";c.textBaseline="middle";
-   for(const n of nodes){const[x,y]=pos(n),r=n.r*k;c.fillStyle=n.col;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.lineWidth=n==sel?5:2;c.strokeStyle=n==sel?"#ffb400":"#fff";c.stroke();
-    c.font="bold "+(n==root?14:12)+"px system-ui";const t=n.t.length>18?n.t.slice(0,17)+"…":n.t,w=c.measureText(t).width+14,ly=y+r+14;
-    c.fillStyle=css("--sf");c.strokeStyle=n.col;c.lineWidth=1.5;c.beginPath();c.rect(x-w/2,ly-10,w,20);c.fill();c.stroke();c.fillStyle=css("--tx");c.fillText(t,x,ly)}
+  cv.onpointerdown=e=>{const[x,y]=at(e);let best=26;drag=null;start=[x,y];moved=0;for(const n of nodes){const d=Math.hypot(n.x-x,n.y-y);if(d<best){best=d;drag=n}}if(drag)cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag)return;const[x,y]=at(e);moved=Math.max(moved,Math.hypot(x-start[0],y-start[1]));drag.x=x;drag.y=y};
+  cv.onpointercancel=()=>drag=null;
+  cv.onpointerup=()=>{const n=drag;drag=null;if(!n||moved>8)return;if(n.open){if(n!=root)search(n.t,"net")}else{n.r=11;grow(n)}};
+  let time=0;
+  const tick=()=>{if(id!=run||!cv.isConnected)return;time+=.01;
+   for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],dx=a.x-b.x||1,dy=a.y-b.y||1,d2=Math.max(dx*dx+dy*dy,80),f=420/d2,d=Math.sqrt(d2);a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
+   for(const[a,b]of edges){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-(a==root?95:55))*.006;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
+   nodes.forEach((n,i)=>{n.vx+=(W/2-n.x)*.0012+Math.sin(time*3+i)*.03;n.vy+=(H/2-n.y)*.0008+Math.cos(time*2+i*2)*.03;n.vx*=.86;n.vy*=.86;
+    if(n!=drag){n.x=Math.max(n.r,Math.min(W-n.r,n.x+n.vx));n.y=Math.max(n.r,Math.min(H-n.r-14,n.y+n.vy))}});
+   c.clearRect(0,0,W,H);c.lineWidth=1.2;
+   for(const[a,b]of edges){c.strokeStyle=b.col+"55";c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+   c.textAlign="center";
+   for(const n of nodes){c.shadowColor=n.col;c.shadowBlur=12;c.fillStyle=n.col;c.beginPath();c.arc(n.x,n.y,n.r,0,7);c.fill();c.shadowBlur=0;
+    if(n.r>7){c.font=(n==root?"bold 14px":"11px")+" system-ui";c.lineWidth=3;c.strokeStyle="#fff";const t=n.t.length>20?n.t.slice(0,19)+"…":n.t;c.strokeText(t,n.x,n.y+n.r+13);c.fillStyle="#1f2440";c.fillText(t,n.x,n.y+n.r+13);c.lineWidth=1.2}}
    requestAnimationFrame(tick)};
   tick()}
 };
