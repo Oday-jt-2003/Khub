@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="referrer" content="origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Knowledge Hub">
 <title>Knowledge Hub</title>
@@ -38,11 +38,11 @@ h3{margin:18px 2px 8px;font-size:15px}
 #hb{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;background:var(--ac);color:#fff;border:0;box-shadow:0 8px 20px #0004}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><main>
-<div id="top"><button id="th" aria-label="الوضع الليلي">🌓</button><span class="sp"></span><button id="lucky">🎲 فاجئني</button></div>
+<div id="top"><button id="bk" aria-label="رجوع">◀ رجوع</button><button id="hm" aria-label="الرئيسية">🏠</button><button id="sv" aria-label="المحفوظات">★</button><button id="pv" aria-label="تصفح خاص">🛡</button><button id="th" aria-label="الوضع الليلي">🌓</button><span class="sp"></span><button id="lucky">🎲 فاجئني</button></div>
 <button id="hb">🕘 السجل</button>
 <h1 id="logo"><b>&lt;</b>Knowledge Hub<b>/&gt;</b></h1>
 <div id="tag">// search the world of knowledge</div>
-<form id="f"><input id="q" placeholder="ابحث في أي شيء…" autocomplete="off" maxlength="100"><button type="button" id="mic" aria-label="بحث بالصوت">🎙</button><button type="submit">بحث</button><div id="ac" hidden></div></form>
+<form id="f"><input id="q" placeholder="ابحث في أي شيء…" autocomplete="off" maxlength="100"><button type="button" id="mic" aria-label="بحث بالصوت">🎙</button><button type="button" id="cam" aria-label="بحث بالكاميرا">📷</button><input type="file" id="pic" accept="image/*" hidden><button type="submit">بحث</button><div id="ac" hidden></div></form>
 <div class="row" id="tabs" hidden></div><div id="out"></div>
 </main>
 <script>
@@ -62,7 +62,7 @@ async function english(s){if(lang(s)=="en")return s;try{const p=pages(await api(
 const media=async(s,type,n)=>pages(await api("commons.wikimedia.org",{generator:"search",gsrnamespace:6,gsrlimit:n,gsrsearch:`${await english(s)} filetype:${type}`,prop:"videoinfo",viprop:"url|derivatives",viurlwidth:400})).filter(p=>p.videoinfo);
 
 const host=u=>{try{return new URL(u).hostname.replace("www.","")}catch(e){return ""}};
-const card=r=>{const i=items.push(r)-1,h=host(r.url);return `<div class="card"><div class="site"><span>${esc(h)}</span><i>${esc(h[0]?.toUpperCase())}</i></div>${r.img?`<img class="th" src="${esc(r.img)}" alt="" loading="lazy">`:""}<a class="t" dir="auto" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><p dir="auto">${esc(r.text)}</p><div class="acts"><button data-save="${i}">${load("saved").some(x=>x.url==r.url)?"★ محفوظ":"☆ حفظ"}</button><button data-share="${i}">↗ مشاركة</button></div></div>`};
+const card=r=>{const i=items.push(r)-1,h=host(r.url);return `<div class="card"><div class="site"><span>${esc(h)}</span><i>${esc(h[0]?.toUpperCase())}</i></div>${r.img?`<img class="th" src="${esc(r.img)}" alt="" loading="lazy">`:""}<a class="t" dir="auto" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a><p dir="auto">${esc(r.text)}</p><div class="acts"><button data-save="${i}">${load("saved").some(x=>x.url==r.url)?"★ محفوظ":"☆ حفظ"}</button><button data-share="${i}">↗ مشاركة</button></div></div>`};
 // إجابات فورية: حاسبة وطقس
 async function instant(s){
  if(/^[\d\s+\-*/().%]+$/.test(s)&&/\d\s*[+\-*/%]/.test(s)){try{return `<div class="card big" dir="ltr">${esc(s)} = ${esc(Function("return("+s+")")())}</div>`}catch(e){return ""}}
@@ -130,11 +130,11 @@ async function show(){
  out.innerHTML='<div class="mu">جاري البحث…</div>';
  try{await view[tab](h=>{if(id==run)out.innerHTML=h},id)}catch(e){if(id==run)out.innerHTML='<div class="mu">تعذر الاتصال، جرب مرة ثانية</div>'}
 }
-function search(s,t="all"){s=s.trim();if(!s)return;q=s;tab=t;$("#q").value=s;$("#ac").hidden=true;$("#q").blur();clearTimeout(timer);typed++;document.body.classList.add("has");store("hist",[s,...load("hist").filter(x=>x!=s)].slice(0,8));show();scrollTo(0,0)}
-function history_(){run++;document.body.classList.add("has");$("#tabs").hidden=true;items=[];const h=load("hist");
+function search(s,t="all"){s=s.trim();if(!s)return;q=s;tab=t;$("#q").value=s;$("#ac").hidden=true;$("#q").blur();clearTimeout(timer);typed++;document.body.classList.add("has");if(load("private")!==1)store("hist",[s,...load("hist").filter(x=>x!=s)].slice(0,30));go({s,t});show();scrollTo(0,0)}
+function history_(){go({p:"hist"});run++;document.body.classList.add("has");$("#tabs").hidden=true;items=[];const h=load("hist");
  $("#out").innerHTML=`<h3>// سجل البحث</h3>`+(h.length?h.map((x,i)=>`<div class="card"><button data-h="${i}">↻ ${esc(x)}</button> <button data-del="${i}" data-hp>✕ حذف</button></div>`).join("")+`<div class="mu"><button data-clear data-hp>🗑 مسح السجل كله</button></div>`:'<div class="mu">السجل فاضي</div>');scrollTo(0,0)}
 $("#hb").onclick=history_;
-function home(){run++;document.body.classList.remove("has");$("#q").value="";$("#tabs").hidden=true;items=[];
+function home(){go({p:"home"});run++;document.body.classList.remove("has");$("#q").value="";$("#tabs").hidden=true;items=[];
  const h=load("hist"),s=load("saved");
  $("#out").innerHTML=`<div class="apps">${[["🖼","صور","img","ليبيا"],["🎬","مقاطع","vid","الفضاء"],["🕸","الشبكة","net","الذكاء الاصطناعي"],["💻","كود","code","search engine"],["📰","أخبار","news","AI"],["🗺","خرائط","map","طرابلس"],["📚","كتب","books","الأدب"],["📺","مسلسلات","tv","Dark"]].map(a=>`<button data-app="${a[2]}" data-s="${a[3]}"><i>${a[0]}</i>${a[1]}</button>`).join("")}</div><div class="mu">جرّب: «طقس طرابلس» أو «25*4+10»</div><div class="row home">${["ليبيا","The Witcher","Red Dead Redemption","الفضاء","Batman"].map(x=>`<button data-go="${x}">${x}</button>`).join("")}</div>`
  +(h.length?`<h3>السجل</h3><div class="row home">${h.map((x,i)=>`<span><button data-h="${i}">${esc(x)}</button><button data-del="${i}" aria-label="حذف">✕</button></span>`).join("")}<button data-clear>مسح الكل</button></div>`:"")
@@ -163,6 +163,20 @@ if(load("dark")===1)document.body.classList.add("dark");
 $("#th").onclick=()=>store("dark",document.body.classList.toggle("dark")?1:0);
 $("#lucky").onclick=async()=>{try{const d=await api("ar.wikipedia.org",{list:"random",rnnamespace:0,rnlimit:1});search(d.query.random[0].title)}catch(e){}};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR)$("#mic").hidden=true;else $("#mic").onclick=()=>{const r=new SR();r.lang="ar-LY";r.onresult=e=>search(e.results[0][0].transcript);r.onend=r.onerror=()=>$("#mic").textContent="🎙";$("#mic").textContent="🔴";r.start()};
+if(!SR)$("#mic").onclick=()=>{$("#q").focus();$("#q").placeholder="اضغط 🎙 في لوحة المفاتيح وتكلم"};else $("#mic").onclick=()=>{const r=new SR();r.lang="ar-LY";r.onresult=e=>search(e.results[0][0].transcript);r.onend=r.onerror=()=>$("#mic").textContent="🎙";$("#mic").textContent="🔴";r.start()};
+let restoring=false,depth=0;
+function go(st){if(restoring)return;const o=history.state;if(o&&o.s==st.s&&o.t==st.t&&o.p==st.p)return;history.pushState({...st,d:++depth},"")}
+function saved(){go({p:"saved"});run++;items=[];document.body.classList.add("has");$("#tabs").hidden=true;const l=load("saved");
+ $("#out").innerHTML="<h3>★ المحفوظات</h3>"+(l.map(card).join("")+(l.length?'<div class="mu"><button id="wipe">🗑 حذف كل المحفوظات</button></div>':'<div class="mu">ما فيش محفوظات</div>'));
+ const w=$("#wipe");if(w)w.onclick=()=>{store("saved",[]);saved()};scrollTo(0,0)}
+onpopstate=e=>{const st=e.state||{p:"home"};depth=st.d||0;restoring=true;if(st.s)search(st.s,st.t);else if(st.p=="hist")history_();else if(st.p=="saved")saved();else home();restoring=false};
+$("#bk").onclick=()=>depth>1?history.back():home();$("#hm").onclick=home;$("#sv").onclick=saved;
+const shield=()=>{const on=load("private")===1;$("#pv").textContent=on?"🛡 خاص":"🛡";$("#pv").style.background=on?"var(--g)":""};
+$("#pv").onclick=()=>{store("private",load("private")===1?0:1);shield()};shield();
+// بحث بالكاميرا: قراءة النص من الصورة على الجهاز نفسه
+const lib=()=>window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const t=document.createElement("script");t.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";t.onload=ok;t.onerror=no;document.head.appendChild(t)});
+$("#cam").onclick=()=>$("#pic").click();
+$("#pic").onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=++run;$("#out").innerHTML='<div class="mu">📷 نقرأ في النص من الصورة… أول مرة تاخذ وقت</div>';
+ try{await lib();const r=await Tesseract.recognize(f,"ara+eng");if(id!=run)return;const t=r.data.text.replace(/\s+/g," ").trim().slice(0,80);if(t)search(t);else $("#out").innerHTML='<div class="mu">ما لقيتش نص واضح في الصورة</div>'}catch(x){if(id==run)$("#out").innerHTML='<div class="mu">ما قدرتش نقرا الصورة</div>'}e.target.value=""};
 home();
 </script></body></html>
